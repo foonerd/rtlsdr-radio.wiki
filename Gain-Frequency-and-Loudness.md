@@ -1,0 +1,54 @@
+# Gain, Frequency and Loudness
+
+Three things a software radio has to get right before a station sounds as it should: how much the dongle amplifies, whether it is tuned where it believes it is, and how loud the result is. The plugin measures the first two and fixes the third; this page says how, and what the settings do if you want to take over.
+
+## Gain
+
+Gain is the amplification in the dongle's tuner, before the signal is converted to numbers. It is not volume. Too little, and a weak station is lost in the rounding of an eight-bit converter; too much, and the peaks are cut off, or the tuner itself is overloaded.
+
+### Automatic gain (the default)
+
+- **FM**: the gain is measured once per station, when the station is first played, and kept with the station. It is measured again after a week, and at once when another dongle is plugged in or the dongle is moved to another USB port.
+- **DAB**: the gain is measured every time a station is tuned.
+- In both cases the gain is set to the highest step of the tuner at which next to none of the samples touch the ends of the converter's range.
+
+### The overload check (FM)
+
+A very strong station can overload the tuner from outside the part of the band being received, without the converter showing it. The stations near it are then held down, and signals appear that are not on the air: copies of the strong station on other frequencies, complete with stereo pilot.
+
+So for FM the tuner is checked as well. The part of the band in view is compared with how it looks at a gain 20 dB lower, where the tuner has room to spare, and the highest gain is taken at which it still looks the same. Where the answer lies right next to that reference, the reference is checked in its turn against one further down.
+
+The FM scan adds a second defence: every candidate station is looked at once more at a lower gain. A real station keeps its pilot; a signal made in the tuner loses it and is not listed.
+
+### Setting the gain by hand
+
+*Automatic FM gain* and *Automatic DAB gain* in the settings can be switched off; the *FM Gain* and *DAB Gain* fields (0 to 100) are then used. Lower the gain if the audio is distorted or stations appear where there are none; raise it if there is no signal. With automatic gain there is normally no reason to.
+
+## Frequency correction (PPM)
+
+A dongle is tuned by a crystal, and a cheap crystal is off: typically by 40 to 60 parts per million, which at DAB frequencies is 9 to 13 kHz, many times the spacing of a DAB signal's carriers. It also drifts by a few ppm as the dongle warms up.
+
+The DAB decoder and the DAB scan measure this error themselves and follow it:
+
+- When the signal is not found where it should be, the decoder reads where the band actually lies and moves there.
+- It then sets the frequency exactly and keeps following it while the station plays.
+- The same crystal also sets the dongle's sample clock; the decoder follows that as well.
+
+Errors up to 35 kHz either way (about 140 ppm in Band III) are handled this way. **Leave *PPM Correction* at 0.** A value is needed only for a dongle that is further off than that.
+
+FM reception does not use the setting: an FM station is wide enough that such an error does not matter.
+
+## Loudness
+
+- A DAB station plays at the level the broadcaster sends, which is about that of a music track.
+- An FM station is brought to the same range. A fixed gain, worked out from the receiver sample rate, puts a fully modulated station 1 dB below full scale. Nothing is compressed or levelled over time; quiet and loud passages stay as broadcast.
+
+FM, DAB and your own music therefore need about the same volume setting.
+
+## FM receiver options
+
+| Setting | What it does |
+| --- | --- |
+| FM Sample Rate | 171 kHz is best for RDS. 200, 240 and 300 kHz give a little more audio bandwidth; RDS becomes less reliable. |
+| FM Oversampling | Reduces distortion on strong signals at 171 kHz. It asks the dongle for sixteen times the receiver rate, which a dongle can deliver at 171 kHz only; at the higher rates the setting is ignored. |
+| FM De-emphasis | Applied in every region; a switch in the Custom region. The filter's time constant is 75 µs. |

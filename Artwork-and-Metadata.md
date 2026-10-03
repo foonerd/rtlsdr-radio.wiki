@@ -1,0 +1,83 @@
+# Artwork and Metadata
+
+What the player shows while a station plays comes from three places: what the station transmits, what the broadcaster publishes, and what a music database knows about the song the station names.
+
+## What stations transmit
+
+| | FM | DAB / DAB+ |
+| --- | --- | --- |
+| Station name | RDS programme service name | service label |
+| Text | RDS RadioText, and RadioText Plus tags where sent | Dynamic Label (DLS), and DL Plus tags where sent |
+| Pictures | none | slideshow pictures (MOT) |
+| Identity | RDS programme code (PI) | ensemble and service identifiers |
+
+RDS needs clearly better reception than listening does. A station that plays with some noise may show no text at all.
+
+## What the player shows
+
+- **Title**: the station's name.
+- **Text**: where the station's text names a song, its artist and title; otherwise the text as sent.
+- **Picture**, in this order:
+  1. On DAB, the newest picture the station sends with its programme (slideshow), as it arrives.
+  2. The cover of the song, when the text names one and a cover is found.
+  3. The station's logo; see [Station Logos](Station-Logos).
+  4. The FM or DAB icon.
+
+## Best Effort Artwork
+
+The plugin reads the station's text, works out whether it names a song, and looks the song up at Last.fm for its album and cover. For classical works that Last.fm has no cover for, the composer is looked up at Open Opus. It is called best effort because broadcast text is inconsistent: stations format it differently, RDS has bit errors, and slogans, adverts and presenters' lines are mixed in.
+
+### How it works
+
+1. Text arrives ("Now playing: Dua Lipa - Levitating").
+2. The plugin looks for artist and title: from the tags the station sends with the text where it does, otherwise from the shape of the text.
+3. It gives the result a confidence, according to how clearly the text reads as artist and title.
+4. If the confidence reaches the threshold and nothing in the text is on the block list, the song is looked up.
+5. A cover that is found is kept, so that the same song shows at once the next time.
+
+### When no cover appears
+
+- The station sends no text, or only its name.
+- The text is not about a song (news, adverts, a presenter).
+- The confidence is below the threshold.
+- The song is not known to the database, or is known without a cover.
+- A phrase in the text is on the block list.
+- There is no internet connection.
+
+### When the picture changes
+
+A station's text changes every few seconds: the song, a slogan, the presenter, the song again in other words. The picture on the screen follows the song, not the text:
+
+- The song whose cover is shown, named again: nothing changes.
+- A new song: the picture on the screen stays until the new cover has been found, and is then replaced by it. The station's logo is not shown in between.
+- A song that is known and has no cover: the station's logo is shown, not the cover of the song before (unless covers are kept per artist and the artist is the same).
+- A text that names no song, or a line read as artist and title that no music database knows: the picture stays, for as long as the persistence and timeout settings keep a cover.
+
+### Settings
+
+*Plugin settings > Artwork Settings*:
+
+| Setting | What it does | Suggested |
+| --- | --- | --- |
+| Best Effort Artwork | Switches text parsing and cover lookup on or off. Off, the raw text is shown with the station's logo. | On; off for a player without a screen |
+| Confidence Threshold | How clearly the text must read as artist and title before a lookup: 0 % (always), 20, 40, 60, 80, 95 % | 60 %. Lower it if covers are missing, raise it if wrong ones appear. |
+| Artwork Persistence | When a cover gives way: *Keep until artist changes*, *Keep until track changes*, *Always refresh* | Keep until artist changes |
+| Artwork Timeout | Returns to the station's logo after 2 to 30 minutes without a new artist. A cover whose time is up leaves the screen with the next text that brings nothing to take its place. | Disabled; a few minutes for speech and long mixes |
+| Artwork Cool-off | The shortest time a picture stays before another may replace it: off, 1, 2, 3, 5 or 10 seconds. Changes that come within that time are skipped except the last. The text is never held back. | 2 seconds |
+| Artwork Debug Logging | Writes every lookup to the player's log | Off |
+
+### The block list
+
+*Station Manager > Artwork Block List*: one phrase per line. Text that matches a phrase is never looked up as a song. Matching is tolerant of small differences, so RDS errors and variations are caught.
+
+Use it for what your stations send that is not a song: slogans, show names, presenters, local adverts. When a wrong cover appears, add the text that caused it.
+
+The plugin also has built-in patterns for frequencies, web addresses, telephone numbers and technical data. They are always active and are not part of the list.
+
+**Reset to Defaults** restores the list the plugin comes with. The block list has its own backup; see [Backup and Restore](Backup-and-Restore).
+
+## Station names
+
+- A DAB station is listed under the name its ensemble gives it.
+- An FM station is listed as "FM" and its frequency until its name is known. The name comes from the broadcaster's own list once the station's RDS programme code has been received, or from RDS itself after the name has stood unchanged for half a minute.
+- A name you give a station in the Station Manager is never changed by any of this.

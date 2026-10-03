@@ -1,0 +1,497 @@
+# Changelog
+
+What changed in each version of the plugin, newest first. Versions are published as pre-releases on GitHub (the *Preview* update channel) before they reach the Volumio plugin store; see [Updating the Plugin](Updating-the-Plugin).
+
+### v1.3.31
+- FM oversampling is applied at the 171k sample rate only. Combined with a higher rate
+  it asks the dongle for more samples than it can deliver, and the receiver then gives
+  noise at full level (the "do not combine" of the settings' help). The setting is now
+  ignored at 200k, 240k and 300k, with a line in the log, instead of producing that
+
+### v1.3.30
+- A dongle that opens and then delivers no signal (seen on a cheap one after a run of
+  starts, until it was unplugged) no longer leaves a station "playing" over silence
+  or a start that never ends. Every wait for the dongle has a time limit, for FM and
+  for DAB; the player shows the station as stopped, and a message says what brings
+  the dongle back: unplug it, plug it in again, play the station once more
+- Stop during the start of an FM station takes effect at once: the player is told the
+  station is starting before its gain is measured, as it already was for DAB
+
+### v1.3.29
+- DAB with a dongle that is far off frequency (the usual cheap ones, 40 to 60 ppm):
+  the station is now found every time and without a PPM value. Before, the first
+  search for the signal succeeded at some frequency errors and failed at others, so
+  the same station played on one attempt and "could not be received" on the next.
+  When that search fails, the decoder now looks where the band actually lies, moves
+  to it and tries again a frame later; errors up to 35 kHz are found
+- An error close to half a carrier is closed faster while the station is being found
+- The help text of the PPM settings says so, in all languages
+
+### v1.3.28
+- DAB with a dongle whose crystal runs more than about 45 ppm fast: the sound came
+  in bursts with about a quarter of it missing, as if speeded up. Such a crystal
+  also makes every frame some samples too long, and the decoder looked for the next
+  frame only 9 samples late; it lost the frame several times a second. It now looks
+  40 samples either way, which follows a crystal up to 200 ppm off. Setting the PPM
+  correction was the way round it before, and still works
+
+### v1.3.27
+- FM plays at the level of DAB and of music tracks. Before, an FM station came out
+  7 to 11 dB quieter than the same station on DAB, and the difference changed with
+  the receiver sample rate; the volume had to be turned up for FM and down again for
+  everything else. A fixed gain, worked out from the sample rate, now puts a fully
+  modulated station 1 dB below full scale. Expect FM to be clearly louder than
+  before at the same volume setting
+- A DAB station that cannot be received says so in words ("could not be received:
+  no usable DAB signal on channel ...", with what to check) in place of "fn-dab ended
+  with code 22"
+
+### v1.3.26
+- DAB with a dongle whose crystal is off frequency: the decoder and the scanner now
+  find the error by themselves and follow it. Before, on every ARM board, a dongle
+  more than about 2 ppm off found no ensemble ("Failed to play station: fn-dab ended
+  with code 22", an empty scan) unless the PPM correction in the settings was within
+  2 of the right value. Errors up to about 30 ppm are now always found; for a dongle
+  further off, a PPM value within 30 of the right one is enough
+- The help text of the PPM settings says so, in all languages
+
+### v1.3.25
+- Play/pause on a playing station stops it and every screen shows it as stopped. The
+  receiver stopped before as well, but Volumio went on showing the station as playing
+  until a separate stop command arrived. A broadcast cannot be paused: pausing stops
+  the station, and play starts it again
+- A stopped station keeps its name on the screen. Volumio shows a queue item's name
+  there, and the plugin's items had none
+- An FM gain kept with a station is used only with the dongle it was measured with.
+  After a dongle is changed for another, or moved to another USB port, each station's
+  gain is measured again at its next play. Before, the gains of the dongle before were
+  used for up to a week, and what suits one tuner overloads another
+- The check for an overloaded tuner no longer takes the gain it compares with on trust:
+  where the gain found lies right next to it, that gain is checked in its turn against
+  one further down. Found on an RTL-SDR Blog V3, whose tuner next to a very strong
+  station is still pressed at 20 dB below the highest gain
+
+### v1.3.24
+- A stations backup carries the logos you chose for stations yourself, and a restore
+  puts them back: from the backup history, from an uploaded backup, or when the plugin
+  takes its station list from a backup at start. Before, a restore on another player or
+  a fresh card brought the stations back without them
+- The backup type "Stations Only" is named "Stations (with your own logos)"
+- Backups made by earlier versions restore as before
+
+### v1.3.23
+- With an artwork timeout set, a new song after a long one still showed the station's
+  logo before its cover, and the cool-off of v1.3.22 kept the logo there for its two
+  seconds. A cover whose time is up now stays while the next song is looked up and
+  gives way to that song's cover; with nothing to take its place it leaves the screen
+  as before
+
+### v1.3.22
+- Artwork no longer flickers when a station repeats a song's name. A song named again
+  changes nothing; a new song keeps the picture on the screen until its own cover is
+  found. Before, every such text showed the station's logo for a moment and then the
+  cover again
+- A line read as artist and title that no music database knows (a presenter's line)
+  keeps the picture, as a slogan does. A real song without a cover still shows the
+  station's logo
+- New setting "Artwork Cool-off" (Settings > Artwork), 2 seconds unless set otherwise:
+  the shortest time a picture stays before another replaces it. The text is never held
+  back
+- A lookup that fails for want of a network is made again with the next text, instead
+  of being remembered as "no cover" until the plugin restarts
+- The same on FM and DAB
+
+### v1.3.21
+- A logo of your own for any station, set in the Station Manager: a picture of yours
+  (PNG, JPEG or SVG), one of the broadcasters' logos found by a search, or one already
+  on the player. It stands above the logo found for the station, and "Back to
+  automatic" returns to that
+- The upload states what a picture should be, shows it as it will look, fits one that
+  is not square, scales a large one down, and says in plain words why a file cannot be
+  used
+- Every station row shows its logo. A "No logo" card counts the stations without one
+  and, pressed, shows only those
+- The logo count under Maintenance said "DAB stations" while counting FM stations too
+
+### v1.3.20
+- FM stations are shown with their logo. A station is found by its RDS programme code
+  once that has been received while it plays, and until then by its name: among your
+  DAB stations that have a logo, then in the broadcasters' lists
+- What RDS says of a station is kept with it: the programme code, and the name once it
+  has stood unchanged for half a minute. A station still called "FM 98.5" takes the
+  name its broadcaster's list or RDS gives it; a name you gave it is never changed
+- An FM scan listens briefly to the stations strong enough for RDS and keeps their
+  programme codes, so that such stations are named and shown with their logo straight
+  after the scan
+- A rescan removes FM stations that an earlier scan listed, that it looked for and did
+  not find, and that were never named, marked or played. Everything you have touched
+  stays
+- The Station Manager's logo count includes FM stations
+
+### v1.3.19
+- The check for an overloaded tuner compares the band with how it looks at a gain
+  20 dB lower and takes the highest gain at which it looks the same. v1.3.18 compared
+  with a gain only 6 dB lower, and a tuner deep in overload looked the same at both:
+  on the test player the gain next to a very strong station was not taken down, and
+  two signals made in the tuner were listed as stations
+- A carrier more than 15 kHz off its channel is not taken for a station
+
+### v1.3.18
+- The FM scan finds stations, not signal strength. Every channel of the band is
+  measured and kept only if it carries the pilot of a stereo broadcast, stands above
+  the channels next to it, and keeps its pilot when the gain is lowered. The channels
+  beside a strong station and signals a tuner makes when it is overloaded are no
+  longer listed as stations
+- Each station found gets a reception level from 1 to 5
+- The scan takes the band in slices, each at its own measured gain, and measures
+  every channel itself. The spectrum tool the earlier scan relied on, run with the
+  tuner's automatic gain, returned no reading for more than half of the band on the
+  test player, stations included
+- FM gain: the tuner is checked for overload, not only the converter. Near a very
+  strong station the gain is taken down until the tuner treats all signals alike;
+  measured on an RTL-SDR Blog V4 next to such a station, its neighbours gained 6 to
+  8 dB of reception and two signals that were not on the air disappeared
+- FM Scan Sensitivity is now how far a station's pilot must stand above the noise
+- The Station Manager shows how far a scan has come
+- Gains measured by v1.3.17 are measured again
+
+### v1.3.17
+- FM gain is measured instead of guessed. The first time a station is played, the gain
+  is set to the highest step at which its signal does not overload the receiver, and
+  kept with the station; after a week it is measured again. The first play of a station
+  takes a second or two longer for it
+- New setting "Automatic FM gain" (Settings > FM), on by default. Switched off, the
+  gain set by hand is used as before
+- If the gain cannot be measured, the station plays at the gain set by hand
+
+### v1.3.16
+- DAB gain is measured instead of guessed. Every time a station is tuned, and at every
+  channel of a scan, the decoder sets the gain to the highest step at which the signal
+  does not overload the receiver. A gain set too low leaves a DAB signal in the noise
+  of the receiver itself: audio may still play while text arrives damaged, pictures do
+  not arrive, and weak ensembles are not found
+- New setting "Automatic DAB gain" (Settings > DAB), on by default. Switched off, the
+  gain step set by hand is used as before
+- The tuner's own automatic gain is not used: measured on an RTL-SDR Blog V4 it
+  overloads the receiver until an ensemble cannot be read
+
+### v1.3.15
+- DAB text is put together only from pieces that arrive intact. On a weak signal a text
+  used to appear with letters missing or with two texts run together; it now appears
+  whole, a little later, or not at all
+- The artist and title a DAB station marks in its text (DL Plus) are read as the
+  standard lays them out
+- The pictures a DAB station sends with its programme (slideshow) are shown on the
+  player screen: the newest one, as it arrives, before any artwork that is looked up
+
+### v1.3.14
+- Station logos and the plugin's own icons no longer turn into the player's default
+  picture on a screen after a plugin update. Volumio lets a screen keep what an artwork
+  address gave it for a month, its default picture included, which is what it gives
+  while an update has the plugin's folder away. The addresses the plugin hands out now
+  change with every installation and with every replaced picture, so a screen asks again
+- The installer makes the link to the station logos before anything else
+
+### v1.3.13
+- DAB signal level: classic DAB (MP2) stations no longer stay at one dot whatever the
+  reception. Their level is judged by their own audio frames, as that of DAB+ stations
+  is by theirs
+- "Auto-backup before uninstall" does what it says: with it selected, uninstalling the
+  plugin writes a dated backup of the station list, the block list and the settings,
+  and keeps the station logos
+- The node modules a plugin store install fetches are held to the versions the plugin
+  is tested with
+
+### v1.3.12
+- The version submitted to the Volumio plugin store. No functional change from 1.3.10;
+  everything new since 1.3.9 is listed under v1.3.10 below
+- **Updating from 1.3.9 or earlier: create a backup in the Station Manager
+  (Maintenance) first.** The update removes the old plugin folder, where 1.3.9 kept the
+  station list; this version then restores the newest backup by itself
+
+### v1.3.11
+- No functional change. Published to try the plugin's own update path (Station Manager >
+  Maintenance > Plugin Update) from one version to the next.
+
+### v1.3.10
+- The station list and the artwork block list survive plugin updates
+  - They are kept with the plugin's settings instead of in the plugin's own folder,
+    which Volumio replaces on every update
+  - A list from an earlier version is moved over at the first start
+  - A missing or unreadable list is restored from the newest backup
+  - **Updating from 1.3.9 or earlier: create a backup in the Station Manager
+    (Maintenance) first.** The update itself still removes the old folder; 1.3.10
+    then restores the newest backup by itself
+- Saving the station list can no longer fail silently or leave half a file behind
+- Reliable switching and stopping
+  - One part of the plugin owns the tuner: playback, scans and the antenna tools take
+    turns, and each starts only when the one before has let the dongle go
+  - Stopping ends the plugin's own processes and nothing else on the player
+  - Rapid station changes end with the last station playing, once
+  - A decoder that stops (dongle unplugged, DAB service not found) stops playback and
+    says so, instead of showing "playing" in silence
+- Station names with quotes or other special characters play correctly
+- SNR measurement: a gain step of 0 no longer makes the player unresponsive
+- Restoring an uploaded block list no longer overwrites the settings; restored settings
+  take effect at once
+- Binaries rebuilt
+  - Raspberry Pi (arm): built for ARMv6, so they start on every Pi
+  - x86-64: the RDS decoder no longer requires a processor with AVX2
+- Installer: no sudoers entry, no loopback module, no removal of unrelated packages
+- Station logos for DAB
+  - Fetched from the broadcasters through RadioDNS, shown in the station lists and on
+    the player screen
+  - A station without a logo of its own is shown with its broadcaster's
+  - Fetched in the background and only when there is an internet connection; kept
+    across plugin updates
+  - Station Manager > Maintenance > Station Logos shows the state and refreshes on demand
+- FM tune level measured from the reception itself (the stereo pilot against the noise
+  above it) instead of derived from RDS
+- Artwork that changes while a station plays (a logo, the picture found for a song)
+  is shown on the player screen
+- Plugin update from the Station Manager, with a choice of channel: Stable and Beta
+  from the Volumio plugin store, Preview from the project's pre-releases on GitHub;
+  a test channel applies only on a player in Volumio's Plugins Test Mode; the version
+  before an update can be put back
+- New setting: the update channel (Station Manager > Maintenance > Plugin Update)
+
+### v1.3.9
+- New FM Scan Offset setting to align scan frequency grid with country channel plans
+  - Configurable in FM Region section: 0 kHz (default), 50 kHz, or 100 kHz
+  - Fixes station detection in countries where FM channels are at odd frequencies
+    (e.g. Taiwan 88.1, 88.3, 88.5 instead of 88.0, 88.2, 88.4)
+  - Set to 100 kHz for Taiwan, South Korea, and other countries with odd-tenth channels
+- Fixed scan command using stale config value instead of region preset band start
+- Fixed frequency rounding to align with effective scan grid (was rounding to multiples from zero)
+- Fixed frequency validation in playback, diagnostics, and CSV import to use region band start
+- Translated FM Scan Offset across all 11 languages
+
+### v1.3.8
+- FM Regional Standards support with automatic configuration
+- New FM Region setting with 8 presets:
+  - Europe (87.5-108 MHz, 100kHz spacing, 50us de-emphasis)
+  - Americas (88-108 MHz, 200kHz spacing, 75us de-emphasis)
+  - Japan (76-95 MHz, 100kHz spacing, 50us de-emphasis)
+  - East Asia/Taiwan/Korea (88-108 MHz, 200kHz spacing, 50us de-emphasis)
+  - Australia/Oceania (87.5-108 MHz, 200kHz spacing, 50us de-emphasis)
+  - Italy (87-108 MHz, 50kHz spacing, 50us de-emphasis)
+  - OIRT/Russia Legacy (65.8-74 MHz, 30kHz spacing, 50us de-emphasis)
+  - Custom (manual override for all parameters)
+- Scan now uses correct channel spacing per region (was hardcoded 125kHz)
+- Station frequencies now round to correct channel grid
+- Added FM Upper Frequency setting for regions with different band limits
+- Added FM Channel Spacing setting for custom configurations
+- De-emphasis now automatically applied based on region (except Custom mode)
+- region.json data file for easy maintenance and future expansion
+
+### v1.3.7
+- Added 300 kHz sample rate option (2,400,000 S/s - matches SDR# default)
+- Corrected FM settings guidance based on community testing
+- IMPORTANT: Oversampling should only be used with 171kHz sample rate
+  - Higher sample rates + oversampling causes noise or audio artifacts
+- Updated documentation with S/s mapping for each sample rate
+- Settings guidance based on community testing:
+  - Europe/UK (weak signals): 171k, oversampling off, de-emphasis off
+  - Europe/UK (noisy at 171k): 171k, oversampling ON, de-emphasis off
+  - Strong signal regions (Asia, urban): 300k, oversampling OFF, de-emphasis on
+  - Best audio quality: 300k, oversampling OFF, de-emphasis on
+
+### v1.3.6
+- FM Oversampling option to reduce audio distortion
+  - Enable 4x oversampling for 171kHz sample rate only
+  - WARNING: Do NOT combine with higher sample rates (causes noise/artifacts)
+  - Default: Off
+- FM Sample Rate selection
+  - 171 kHz: Optimal for RDS decoding (default, Europe/UK)
+  - 200 kHz: Better audio, reduced RDS (1,600,000 S/s)
+  - 240 kHz: Good audio quality (1,920,000 S/s)
+- FM De-emphasis filter
+  - Applies 50us de-emphasis to reduce high-frequency harshness
+  - Standard for FM broadcast in Europe, Asia, and Australia
+  - Default: Off
+- All settings in FM Radio configuration section
+
+### v1.3.5
+- Complete SNR Measurement Tool implementation
+  - Fixed NaN handling for single channel measurements
+  - Added guidance text explaining how to apply recommended gain value
+  - Added note for RTL-SDR Blog V4 (R828D) users to extend range to 70
+  - Updated default gain range to 0-50 (standard dongles max ~49.6 dB)
+  - Full internationalization for all 11 languages
+- Gain range maximum extended to 100 for V4/extended hardware testing
+
+### v1.3.4
+- SNR Measurement Tool (Tool 3) in Antenna Positioning tab
+  - Based on snrd-api_V2.sh by Wheaten
+  - Measures Signal-to-Noise Ratio across gain settings
+  - Auto-detects channels from scanned stations or validation results
+  - Recommends optimal gain for best signal quality
+  - Configurable gain range and step size
+- Fixed blocklist backup restore validation (regression from v1.3.3)
+
+### v1.3.3
+- CSV import/export for offline station editing
+- Download FM and DAB station templates
+- Export existing stations to CSV with timestamps
+- Import with four operations:
+  - Replace: Clear all stations and import fresh
+  - Amend: Update existing stations, preserve play history
+  - Extend: Add new stations only, skip duplicates
+  - Remove: Mark matching stations as deleted
+- Validation before import with detailed error reporting
+- Respects regional FM frequency settings (Japan 76MHz, Italy 87MHz, etc.)
+
+### v1.3.2
+- Configurable FM lower frequency for regional band support
+- Japan: 76.0 MHz lower bound (76-95 MHz band)
+- Italy: 87.0 MHz lower bound (RAI Radio 1 at 87.1 MHz)
+- Europe: 87.5 MHz (default)
+- Americas: 88.0 MHz
+- Setting in FM Radio configuration section
+- FM scan automatically uses configured range
+
+### v1.3.1
+- Classical music artwork via Open Opus API fallback
+- When Last.fm has no artwork for classical composers, displays composer portrait
+- Recognizes 150+ classical composers (Bach, Beethoven, Mozart, etc.)
+- Free API, no registration required, public domain portraits
+
+### v1.3.0
+- Fixed FM artwork throttle bug - metadata parsing now happens before throttle check
+- Debug logging for artwork system now controlled by artwork_debug_logging setting
+- Includes all v1.2.9 fixes: blocklist check, signal suffix strip, soundtrack pattern, prefix patterns
+
+### v1.2.9
+- Fixed Signal suffix in DLS breaking metadata parser
+- Added soundtrack pattern for Classic FM format (Album - Track by Artist)
+- Added alternative pattern (Track by Artist from Album)
+
+### v1.2.8
+- Best Effort Artwork: Album artwork via Last.fm API with intelligent metadata parsing
+- Configurable confidence threshold (0-95%) controls when lookups are triggered
+- Artwork persistence prevents flicker during metadata gaps
+- Artwork timeout for spoken word content (auto-revert to station icon)
+- Artwork Block List in Station Manager to filter false matches
+- Fuzzy matching tolerates RDS/DAB text corruption (75% similarity threshold)
+- Time and date announcements filtered automatically
+- Blocklist has dedicated backup/restore (separate from stations)
+- Debug logging toggle for artwork troubleshooting
+- Fixed: FM Recently Played not updating for stations with edited frequencies
+- Fixed: Auto-repairs stations where frequency was saved as number instead of string
+- 11-language translations for all new features
+
+### v1.2.6
+- Fixed signal quality indicator not updating in Volumio playback screen
+- Signal level changes now bypass 2-second throttle for responsive UI
+- Fixed custom station names not displaying on playback start
+- Custom names now looked up from database at playback time (FM and DAB)
+- Fixed frequency comparison using parseFloat for reliable matching
+- Fixed hidden stations still showing in Volumio media sources
+- Hidden stations now properly filtered from FM, DAB, and ensemble browse views
+
+### v1.2.5
+- Added real-time signal quality indicator for FM and DAB
+- Signal strength displayed in Volumio playback screen (5-level indicator)
+- Signal quality shown in station manager for currently playing station
+- Color-coded Font Awesome signal icon (red/orange/yellow/green based on level)
+- Currently playing station highlighted with green border in station manager
+- FM signal quality derived from RDS block error rate (BLER)
+- DAB signal quality derived from FIB quality and AAC decode success rate
+- Updated fn-dab binaries with signal quality callbacks
+
+### v1.2.2
+- Added DAB DLS metadata extraction (artist/title from broadcast)
+- Volumio now fetches album artwork via MusicBrainz for DAB stations
+- Improved state management for DAB playback with customName priority
+- DLS text parsed for common formats: "Artist - Title", "Title by Artist"
+
+### v1.2.1
+- Added PPM (frequency correction) setting for DAB reception
+- Resolves DAB reception issues with cheap RTL-SDR dongles that have inaccurate crystal oscillators
+- Quality dongles (Nooelec NESDR, RTL-SDR Blog V3/V4) work at PPM=0
+- Cheap generic blue dongles typically need PPM 40-60
+- PPM setting available in both DAB Radio section and Diagnostics for testing
+- DAB channel validation now uses configured gain (was hardcoded to 80)
+- Added tuner type detection and logging in fn-dab binaries
+- Fixed bug in rtlsdr-handler checking wrong variable for V4 dongle support
+- Added missing TRAFFIC_ALERT translations for 10 languages
+
+### v1.2.0
+- Major rewrite of DAB audio pipeline with dynamic sample rate detection
+- Automatic PCM format detection from fn-dab stderr output
+- Sox-based resampling handles 32kHz/48kHz DAB streams transparently
+- Consolidated timeout constants for easier maintenance
+- Fixed race conditions in station switching
+- 600ms hardware cleanup delay prevents device conflicts
+- RDS metadata display for FM stations via fn-redsea
+- Complete 11-language internationalization
+
+### v1.0.9
+- Added Antenna Positioning Tools
+- RF Spectrum Scan: Full-band signal visualization (87.5-240 MHz, 2-second scan)
+- DAB Channel Validation: Progressive SSE streaming, per-channel sync and service count
+- Fixed three critical DAB scanner bugs:
+  - Service count detection (PTY wrapper filtering for PCM-only output)
+  - Completion timeout (immediate scanner kill on completion marker)
+  - No-signal channel overshoot (immediate kill on channel switch detection)
+- Typical validation times: 10-15s with signal, 2-3s no signal (no 30s timeouts)
+- Translation concept corrected across 11 languages: "positioning" (antenna orientation for signal) not "alignment" (physical leveling)
+- Complete antenna positioning tab translation coverage (49 UI elements)
+- All 11 language files validated: 366 keys each, no duplicates, valid JSON
+- Comprehensive DAB channel validation workflow guidance
+
+### v1.0.7
+- Added comprehensive backup and restore system
+- Three backup types: Stations Only, Configuration Only, Full Backup
+- Automatic backup pruning (keeps 5 most recent per type)
+- ZIP export/import functionality
+- Upload and validate external backups with preview
+- Mix-and-match restore capability
+- Optional auto-backup before plugin uninstall
+- Backup history table with download/delete actions
+- Fully internationalized (11 languages)
+
+### v1.0.6
+- Added sox resampling pipeline for DAB playback with automatic PCM format detection
+- Handles variable DAB sample rates (32kHz, 48kHz) transparently
+- Added EPIPE error handling for robust process pipeline management
+- Fixed station switching regression
+
+### v1.0.0
+- Production release - beta testing complete
+- Eliminated restart requirement after installation
+- Streamlined install process removes obsolete reboot warnings
+- DVB-T kernel module management fully automated during install
+- Ready for public release
+
+### v0.9.8
+- UI reorganization: Station manager now appears first in plugin settings
+- Station manager section open by default for immediate access
+- FM/DAB configuration sections collapsed by default for cleaner presentation
+- Clearer toggle labels: "Show" instead of "Enable"
+- Simplified installation (no Volumio core file modification)
+- Two access methods for station manager (via plugin settings)
+
+#### Language support
+- Full multilingual support: 11 languages fully translated
+- Plugin settings UI now uses Volumio's standard translation system
+- Web manager automatically detects Volumio's language setting via API
+- Both plugin settings and web interface respect user's language choice
+- No manual configuration required for language selection
+
+### v0.9.7
+- Clarified test button requirements with clear warning messages
+- Improved default values (UK/London optimized)
+- Enhanced documentation for technical service names vs display names
+- Added comprehensive RF gain explanation
+- Better diagnostics guidance for troubleshooting
+
+### v0.9.6
+- Fixed message element rendering in UI
+- Changed from 'message' to 'section' elements with 'description' field
+
+### v0.9.2
+- Defense-in-depth save strategy
+- Per-row save buttons
+- Improved user feedback
+- CSS specificity fixes
