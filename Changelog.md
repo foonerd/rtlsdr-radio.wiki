@@ -2,6 +2,35 @@
 
 What changed in each version of the plugin, newest first. Versions are published as pre-releases on GitHub (the *Preview* update channel) before they reach the Volumio plugin store; see [Updating the Plugin](Updating-the-Plugin).
 
+### v1.4.0
+- The version submitted to the Volumio plugin store. It carries everything since
+  1.3.12, the version the store had before, and is the same in function as 1.3.31.
+  What is new for those coming from the store's version:
+- **Gain is measured, not set by hand.** For FM once per station, for DAB at every
+  tuning, at the highest step the receiver takes without overload. For FM the tuner is
+  checked too: next to a very strong station it invents signals, and the gain is taken
+  down until it does not
+- **A new FM scan.** It measures every channel and lists stations, recognised by their
+  stereo pilot, with their reception level; signals an overloaded tuner invents are
+  not listed. A rescan keeps the stations you named, marked or played
+- **DAB works with cheap dongles without a PPM value.** The decoder and the scan find
+  the frequency error of the dongle's crystal and follow it, up to 35 kHz either way.
+  Leave PPM Correction at 0
+- **FM plays at the level of DAB and of music tracks.** It was 7 to 11 dB quieter:
+  expect FM to be louder than before at the same volume setting
+- **Station logos** for DAB and FM stations, published by the broadcasters; FM stations
+  are named and found by their RDS code. A logo of your own can be set for any station
+  in the Station Manager, and goes into the stations backup
+- **Artwork** is steadier: the picture follows the song, not every change of the
+  station's text; the pictures a DAB station sends are shown; a new Cool-off setting
+- **When a station cannot be played** the player shows it as stopped and says why: no
+  usable DAB signal on the channel, or a dongle that delivers nothing. Pause stops a
+  station and shows it as stopped
+- The documentation is now in the wiki: https://github.com/foonerd/rtlsdr-radio/wiki
+- **Updating from 1.3.9 or earlier: create a backup in the Station Manager
+  (Maintenance) first.** The update removes the old plugin folder, where 1.3.9 kept the
+  station list; this version then restores the newest backup by itself
+
 ### v1.3.31
 - FM oversampling is applied at the 171k sample rate only. Combined with a higher rate
   it asks the dongle for more samples than it can deliver, and the receiver then gives
