@@ -13,7 +13,7 @@ Any dongle with an **R820T, R820T2 or R828D tuner** will do. The difference betw
 
 ## Dongles measured with the plugin
 
-The following were measured one after another on one player with one antenna, with the plugin's own survey. "FM stations" is the number found by an FM scan at the Balanced sensitivity. The figures show how the dongles compare, not what you will receive at your location.
+The following were measured one after another on one player with one antenna, with the plugin's own survey; the player, the site and the method are described under [Test Setup](Test-Setup). "FM stations" is the number found by an FM scan at the Balanced sensitivity. The figures show how the dongles compare, not what you will receive at your location.
 
 | Dongle | Tuner | Crystal error | FM stations found | Remarks |
 | --- | --- | --- | --- | --- |

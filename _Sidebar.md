@@ -28,5 +28,6 @@
 
 **Reference**
 - [Station Manager API](Station-Manager-API)
+- [Test Setup](Test-Setup)
 - [Building from Source](Building-from-Source)
 - [Changelog](Changelog)

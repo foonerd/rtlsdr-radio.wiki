@@ -52,6 +52,8 @@ Pre-releases on GitHub are what the *Preview* update channel offers; see [Updati
 
 The notes of each version are kept on the [Changelog](Changelog) page of this wiki; a release takes its notes from there.
 
+What the plugin is tested on and how its figures were measured is described under [Test Setup](Test-Setup).
+
 ## Contributing
 
 Reports and suggestions are welcome in the [community thread](https://community.volumio.com/t/plugin-fm-dab-radio-rtl-sdr/74311). The Station Manager's HTTP interface is described on the [Station Manager API](Station-Manager-API) page.
