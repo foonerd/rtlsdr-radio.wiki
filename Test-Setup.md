@@ -11,7 +11,7 @@ What the plugin is developed on, what it is tested with, and the conditions unde
 | **Plugin target** | `arm` (ARMv6 hard-float binaries, the ones every Raspberry Pi runs) |
 | **Audio output** | HiFiBerry DAC (I2S), Volumio software mixer, 48 kHz |
 | **Dongle connection** | A USB 2.0 port of the player, no hub |
-| **Site** | Indoors, in the London area. Nine DAB ensembles are receivable; on FM one local station arrives about 37 dB above all others, which makes the site a test of how a tuner copes with overload. |
+| **Site** | The London area. Nine DAB ensembles are receivable; on FM one local station arrives about 37 dB above all others, which makes the site a test of how a tuner copes with overload. |
 
 One antenna in one position was used for all dongles.
 
