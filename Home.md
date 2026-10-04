@@ -14,42 +14,37 @@
 ## How it fits together
 
 ```mermaid
-flowchart LR
-    antenna(["Antenna"]) --> dongle["RTL-SDR dongle<br/>(USB)"]
+flowchart TB
+    antenna(["Antenna"]) --> dongle["RTL-SDR dongle (USB)"]
 
     subgraph player["Volumio player"]
-        direction LR
         subgraph receivers["Receiver programs"]
-            direction TB
             fm["fn-rtl_fm<br/>FM receiver"]
             rds["fn-redsea<br/>RDS decoder"]
             dab["fn-dab<br/>DAB/DAB+ decoder"]
-            tools["fn-rtl-gain, fn-dab-scanner<br/>gain measurement and scans"]
+            tools["fn-rtl-gain, fn-dab-scanner<br/>gain and scans"]
         end
-        plugin["FM/DAB Radio plugin<br/>stations, playback, metadata"]
-        manager["Station Manager<br/>web page on port 3456"]
-        volumio["Volumio<br/>music library, queue, player screen"]
         output["Volumio audio output<br/>volume, DSP, multiroom"]
+        plugin["FM/DAB Radio plugin<br/>stations, playback, metadata"]
+        volumio["Volumio<br/>library, queue, player screen"]
+        manager["Station Manager<br/>web page, port 3456"]
         data[("Station list, logos,<br/>backups, settings")]
     end
-
-    browser(["Browser on your network"])
-    internet(["Internet:<br/>station logos, album artwork, updates"])
 
     dongle --> fm
     dongle --> dab
     dongle --> tools
     fm --> rds
-    fm -- "audio" --> output
-    dab -- "audio" --> output
+    fm -- "sound" --> output
+    dab -- "sound" --> output
     rds -- "name, text" --> plugin
     dab -- "text, pictures" --> plugin
     tools -- "stations, gain" --> plugin
     plugin <--> volumio
     plugin <--> manager
     plugin <--> data
-    manager <--> browser
-    plugin <--> internet
+    manager <--> browser(["Browser on your network"])
+    plugin <--> internet(["Internet: station logos,<br/>album artwork, updates"])
 ```
 
 The dongle feeds the plugin's receiver programs. Sound goes to Volumio's audio output; names, text and pictures go to the plugin, which hands them to Volumio's library and player screen and keeps the station list. The Station Manager is the plugin's own web page.
