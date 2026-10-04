@@ -13,7 +13,7 @@ What the plugin is developed on, what it is tested with, and the conditions unde
 | **Dongle connection** | A USB 2.0 port of the player, no hub |
 | **Site** | The London area. Nine DAB ensembles are receivable; on FM one local station arrives about 37 dB above all others, which makes the site a test of how a tuner copes with overload. |
 
-One antenna in one position was used for all dongles.
+One antenna in one position was used for all dongles. The screenshots in this wiki were taken on this player.
 
 ## Plugin configuration during the measurements
 

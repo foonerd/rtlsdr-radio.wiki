@@ -4,6 +4,8 @@ Station lists can be exported as CSV files, edited in a spreadsheet and imported
 
 Find it in the [Station Manager](Station-Manager) under **Maintenance > Import / Export Stations**.
 
+![The Import / Export Stations section: export, templates, and import with its four operations](images/maintenance-csv.png)
+
 ## Export and templates
 
 - **Export**: FM Stations and DAB Stations download your current lists.

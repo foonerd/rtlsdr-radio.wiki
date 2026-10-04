@@ -2,6 +2,8 @@
 
 The Station Manager's **Antenna Positioning** tab has tools for finding the best place and direction for a DAB antenna before a full scan. Open the Station Manager from the plugin's settings or at `http://<player address>:3456`.
 
+![The Antenna Positioning tab](images/antenna-tools.png)
+
 The tools need the dongle. A station that is playing is stopped when one of them starts, and the player shows it as stopped.
 
 ## RF Spectrum Scan

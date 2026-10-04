@@ -26,6 +26,8 @@ The name RDS sends is taken as the station's name only after it has stood unchan
 
 Every station in the Station Manager's lists shows its logo at the front of its row; a station without one shows an empty frame. A press on it opens the station's logo dialog, which shows the logo in use and where it comes from, and offers three ways to change it.
 
+![The logo dialog of a station: the logo shown now, a picture of your own, and a search among the broadcasters' logos](images/logo-dialog.png)
+
 ### Your own picture
 
 | | |
@@ -54,6 +56,8 @@ Your choice is shown everywhere in place of whatever is found for the station, a
 - In the background after the plugin starts and after a scan, and whenever a station without a logo is listed or played. The station being played is fetched first.
 - Only when there is an internet connection. Without one, nothing is fetched and nothing is reported as an error; fetching carries on by itself when the connection is back.
 - A station without a published logo is asked about again after a week.
+
+![The Station Logos section of the Maintenance tab](images/maintenance-logos.png)
 
 **Maintenance > Station Logos** in the Station Manager shows how many stations have a logo and whether fetching is under way. **Refresh Station Logos** asks again for every station without a logo, then checks the logos already kept for newer versions; pictures that have not changed are not downloaded again.
 

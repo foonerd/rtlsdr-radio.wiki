@@ -36,6 +36,8 @@ The player shows the station's name and logo, the text it sends, and a five-step
 
 Open the Station Manager (**Radio Station Management > Open in New Tab** in the plugin's settings, or `http://<player address>:3456` in a browser) to rename stations, mark favourites, hide the ones you never listen to and give stations a logo. See [Station Manager](Station-Manager).
 
+![The Station Manager's FM list](images/station-manager-fm.png)
+
 ## Next
 
 - A [backup](Backup-and-Restore) of the station list once it is the way you want it.

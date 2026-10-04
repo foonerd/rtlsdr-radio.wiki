@@ -15,6 +15,8 @@ Logos fetched from the broadcasters are not in a backup; they are fetched again 
 
 ## Making a backup
 
+![The Maintenance tab with the Create Backup section](images/maintenance-update.png)
+
 **Create Backup**: choose the type and press *Create Backup Now*. The backup appears in the **Backup History** with its type, date and size.
 
 The plugin keeps the five most recent backups of each type and removes older ones. To keep a backup for good, download it.
@@ -34,6 +36,8 @@ A restore replaces what is there now. Playback stops and the plugin reloads its 
 A stations backup puts back the logos you chose yourself along with the list.
 
 ## Download and upload
+
+![The Backup History: type, date and size of each backup, with download and delete](images/maintenance-history.png)
 
 - **Download** in the Backup History gives a backup as a ZIP file.
 - **Upload Backup** takes such a ZIP file, shows what it contains, and restores it on confirmation. This is how a list moves from one player to another.

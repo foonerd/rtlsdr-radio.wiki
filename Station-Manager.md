@@ -24,6 +24,8 @@ The page follows Volumio's language setting. It has no login: it is meant for us
 
 ## The station lists
 
+![The FM Radio tab of the Station Manager: counters, search, and one row per station with its logo, name and buttons](images/station-manager-fm.png)
+
 Above each list, cards show the number of stations, of favourites, of hidden stations and of stations without a logo. A press on the **No logo** card shows only those. A search field filters the list as you type.
 
 Each row is one station:
@@ -32,7 +34,7 @@ Each row is one station:
 | --- | --- |
 | Logo | Shows the station's logo, or an empty frame. A press opens the logo dialog; see [Station Logos](Station-Logos). |
 | Name | The name shown in Volumio. Type a name of your own to replace it. |
-| Details | The frequency of an FM station; the channel and ensemble of a DAB station. |
+| Frequency | Under the name of an FM station. |
 | Signal | On the station that is playing: its reception level, from 1 to 5. |
 | Star | Marks the station as a favourite; favourites are listed under *Favorites* in Volumio. |
 | Eye | Hides the station from Volumio's lists without deleting it. |
@@ -50,11 +52,17 @@ Above the lists:
 
 A station the scan does not find (a mono FM station, a station too weak on the day of the scan) can be added through a [CSV import](CSV-Import-and-Export) with the *Extend* operation.
 
+The DAB list works the same way:
+
+![The DAB Radio tab of the Station Manager](images/station-manager-dab.png)
+
 ## Recycle Bin
 
 Deleted stations are kept here until purged. **Restore** puts a station back in its list; **Purge** removes it for good; **Empty Recycle Bin** purges them all. A deleted station that a later scan finds again is flagged as available again and stays deleted until you restore it.
 
 ## Maintenance
+
+![The Maintenance tab: plugin update and backup](images/maintenance-update.png)
 
 | Section | For | Details |
 | --- | --- | --- |
@@ -64,6 +72,8 @@ Deleted stations are kept here until purged. **Restore** puts a station back in 
 | Plugin Update | The installed version, the update channel, installing and going back | [Updating the Plugin](Updating-the-Plugin) |
 
 ## Artwork Block List
+
+![The Artwork Block List tab](images/block-list.png)
 
 One phrase per line. Text from a station that matches a phrase is not looked up as a song. See [Artwork and Metadata](Artwork-and-Metadata#the-block-list).
 

@@ -23,6 +23,8 @@ Switching test mode off again puts the player back on Stable; nothing else has t
 
 ## Checking and installing
 
+![The Plugin Update section: installed version, update channel, check and go back](images/maintenance-update.png)
+
 The section shows the installed version and the newest version the channel in force offers, with what is new in it. **Check Now** asks again. **Install** starts the update.
 
 - The plugin store answers only players signed in to MyVolumio. A player that is not is still offered the stable version from GitHub.
