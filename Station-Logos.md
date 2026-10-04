@@ -22,6 +22,21 @@ A logo found by name gives way to the one found by the programme code once RDS h
 
 The name RDS sends is taken as the station's name only after it has stood unchanged for half a minute: some stations put running text there. A name you gave a station is never changed.
 
+## Which logo a station gets
+
+```mermaid
+flowchart TD
+    own{"Did you choose a logo<br/>for this station?"}
+    own -- "yes" --> l1["Your logo"]
+    own -- "no" --> pub{"Published by the broadcaster<br/>for this station?<br/>(DAB identifiers, FM RDS code)"}
+    pub -- "yes" --> l2["The station's own logo"]
+    pub -- "no" --> name{"FM: found by its name among<br/>your DAB stations or the<br/>broadcasters' lists?"}
+    name -- "yes" --> l3["The logo of the station<br/>of that name"]
+    name -- "no" --> group{"Does the broadcaster publish a logo,<br/>and does the station carry its name?"}
+    group -- "yes" --> l4["The broadcaster's logo"]
+    group -- "no" --> l5["The FM or DAB icon"]
+```
+
 ## A logo of your own
 
 Every station in the Station Manager's lists shows its logo at the front of its row; a station without one shows an empty frame. A press on it opens the station's logo dialog, which shows the logo in use and where it comes from, and offers three ways to change it.

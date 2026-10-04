@@ -40,6 +40,22 @@ scripts/test-plugin.sh        # the test suite
 
 A build runs in the target's build image with no network: the upstream sources are fetched once, at the commits named in the `*.lock` files, when the image is made. Every binary is checked afterwards: it must be built for the target's architecture and must start, and `fn-rtl-gain` must get its measurements right on a signal it makes up.
 
+## From sources to the plugin store
+
+```mermaid
+flowchart LR
+    upstream["Upstream sources<br/>at locked commits"] --> image["Build image<br/>per target"]
+    image --> build["Build<br/>(network off)"]
+    own["Sources in the repository<br/>(DAB decoder, gain tool)"] --> build
+    build --> checks["Checks: architecture,<br/>start, self-test,<br/>reviewed warnings"]
+    checks --> components["Components<br/>in the registry"]
+    components --> zip["Plugin package<br/>(zip)"]
+    plugin["plugin/"] --> tests["Test suite"]
+    tests --> zip
+    zip --> prerelease["GitHub pre-release<br/>(Preview channel)"]
+    prerelease --> store["Volumio plugin store<br/>(Beta, then Stable)"]
+```
+
 ## Continuous integration and releases
 
 | Workflow | When | What |

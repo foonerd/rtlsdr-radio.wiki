@@ -23,6 +23,26 @@ RDS needs clearly better reception than listening does. A station that plays wit
   3. The station's logo; see [Station Logos](Station-Logos).
   4. The FM or DAB icon.
 
+Which picture is shown at a given moment:
+
+```mermaid
+flowchart TD
+    slide{"DAB station sending<br/>a slideshow picture?"}
+    slide -- "yes" --> p1["The newest picture<br/>from the station"]
+    slide -- "no" --> song{"Does the text name a song<br/>clearly enough?"}
+    song -- "yes" --> lookup{"What does the<br/>music database say?"}
+    lookup -- "a cover" --> p2["The song's cover"]
+    lookup -- "known, without a cover" --> logo
+    lookup -- "not known" --> kept
+    song -- "no" --> kept{"Is a cover still kept?<br/>(persistence, timeout)"}
+    kept -- "yes" --> p3["The cover shown before"]
+    kept -- "no" --> logo{"Station logo<br/>known?"}
+    logo -- "yes" --> p4["The station's logo"]
+    logo -- "no" --> p5["The FM or DAB icon"]
+```
+
+With covers kept per artist, a song by the same artist keeps that artist's cover where the song itself has none.
+
 ## Best Effort Artwork
 
 The plugin reads the station's text, works out whether it names a song, and looks the song up at Last.fm for its album and cover. For classical works that Last.fm has no cover for, the composer is looked up at Open Opus. It is called best effort because broadcast text is inconsistent: stations format it differently, RDS has bit errors, and slogans, adverts and presenters' lines are mixed in.

@@ -34,6 +34,17 @@ The DAB decoder and the DAB scan measure this error themselves and follow it:
 - It then sets the frequency exactly and keeps following it while the station plays.
 - The same crystal also sets the dongle's sample clock; the decoder follows that as well.
 
+```mermaid
+flowchart TD
+    start(["The decoder starts on a channel"]) --> gain["It measures the gain"]
+    gain --> symbol{"Reference symbol<br/>found?"}
+    symbol -- "no" --> band["It reads where the band's power lies<br/>and moves there by whole carriers"]
+    band --> symbol
+    symbol -- "yes" --> coarse["It sets the frequency<br/>to the nearest carrier"]
+    coarse --> fine["It follows the remaining error and the<br/>dongle's sample clock, frame by frame"]
+    fine --> sound(["Ensemble and service decoded: sound"])
+```
+
 Errors up to 35 kHz either way (about 140 ppm in Band III) are handled this way. **Leave *PPM Correction* at 0.** A value is needed only for a dongle that is further off than that.
 
 FM reception does not use the setting: an FM station is wide enough that such an error does not matter.

@@ -12,6 +12,20 @@ Volumio offers plugin updates in its own plugin list. The plugin can also be upd
 
 A channel includes the ones above it: Beta offers stable versions too, Preview offers whatever is newest.
 
+```mermaid
+flowchart LR
+    github["GitHub<br/>pre-releases"] --> preview["Preview"]
+    testing["Plugin store<br/>versions in testing"] --> beta["Beta"]
+    released["Plugin store<br/>released versions"] --> stable["Stable"]
+    preview --> manager["Station Manager<br/>Plugin Update"]
+    beta --> manager
+    stable --> manager
+    manager --> backup["1. Backs up stations,<br/>settings and block list"]
+    backup --> keep["2. Keeps the<br/>installed version"]
+    keep --> install["3. Volumio installs<br/>the new version"]
+    install --> restart["4. The player's<br/>software restarts"]
+```
+
 ### Which channel is in force
 
 Volumio has a switch for testing plugins: *Plugins Test Mode* on the player's `/dev` page (`http://<player address>/dev`).

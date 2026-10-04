@@ -17,6 +17,22 @@ A scan measures every channel of the FM band and keeps the ones that are station
 - That last check tells stations from the signals a tuner manufactures when a very strong station nearby overloads it. Such signals look like stations, pilot included, but go when the gain is lowered; a station does not.
 - Each station found is given a reception level from 1 to 5, the same measure the player shows while a station plays.
 
+```mermaid
+flowchart TD
+    channel["A channel of the FM band"] --> power{"More power than<br/>the channels beside it?"}
+    power -- "no" --> none["Not a station"]
+    power -- "yes" --> carrier{"Carrier on<br/>the channel?"}
+    carrier -- "no" --> none
+    carrier -- "yes" --> pilot{"Stereo pilot above the noise<br/>by the sensitivity setting?"}
+    pilot -- "no" --> none
+    pilot -- "yes" --> again{"Pilot still there<br/>at a lower gain?"}
+    again -- "no" --> ghost["Made in the tuner by a<br/>strong station nearby: not listed"]
+    again -- "yes" --> station["A station: listed<br/>with its reception level"]
+    station --> rds{"Strong enough<br/>for RDS?"}
+    rds -- "yes" --> code["Listened to for its RDS code,<br/>which finds its name and logo"]
+    rds -- "no" --> later["Name and logo follow<br/>when the station is played"]
+```
+
 **Names and RDS**
 
 Stations received well enough for RDS (the pilot about 36 dB above the noise) are then listened to for up to four seconds each, for their RDS programme code. It is what a station's name and logo are found by. A station whose code is already kept is not listened to again; a weaker station tells its code while it is played. Until a name is known, a station is listed as "FM" and its frequency.

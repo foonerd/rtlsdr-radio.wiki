@@ -14,6 +14,32 @@
 
 A station can be added to Volumio's own favourites, playlists and queue like any other item. Its address has the form `rtlsdr://fm/<frequency>` or `rtlsdr://dab/<channel>/<service name>`.
 
+## What happens when a station is played
+
+```mermaid
+flowchart TD
+    play(["Play a station"]) --> kind{"FM or DAB?"}
+
+    kind -- "FM" --> known{"Gain known for this<br/>station and dongle?"}
+    known -- "no" --> measure["The gain is measured<br/>(about 2 seconds)"]
+    known -- "yes" --> fmrx["The FM receiver starts"]
+    measure --> fmrx
+    fmrx --> fmsound["Sound"]
+    fmrx --> fmmeta["RDS: name, text,<br/>programme code"]
+
+    kind -- "DAB" --> dabgain["The decoder measures the gain"]
+    dabgain --> lock["It finds the ensemble, following<br/>the dongle's frequency error"]
+    lock --> service["It finds the service"]
+    service --> dabsound["Sound<br/>(about 6 seconds after play)"]
+    service --> dabmeta["Text and<br/>slideshow pictures"]
+
+    fmmeta --> screen["Player screen:<br/>name, text, picture, reception"]
+    dabmeta --> screen
+
+    fmrx -. "no signal from the dongle" .-> stopped["Stopped, with a message"]
+    lock -. "no ensemble within 30 seconds" .-> stopped
+```
+
 ## What the player shows
 
 - **Title**: the station's name, or the name you gave it.

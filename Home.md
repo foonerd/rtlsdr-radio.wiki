@@ -11,6 +11,49 @@
 - **A Station Manager** in the browser: rename, mark as favourite, hide and delete stations, choose logos, import and export CSV, make and restore backups, position the antenna, and update the plugin.
 - **Eleven languages**, following Volumio's language setting.
 
+## How it fits together
+
+```mermaid
+flowchart LR
+    antenna(["Antenna"]) --> dongle["RTL-SDR dongle<br/>(USB)"]
+
+    subgraph player["Volumio player"]
+        direction LR
+        subgraph receivers["Receiver programs"]
+            direction TB
+            fm["fn-rtl_fm<br/>FM receiver"]
+            rds["fn-redsea<br/>RDS decoder"]
+            dab["fn-dab<br/>DAB/DAB+ decoder"]
+            tools["fn-rtl-gain, fn-dab-scanner<br/>gain measurement and scans"]
+        end
+        plugin["FM/DAB Radio plugin<br/>stations, playback, metadata"]
+        manager["Station Manager<br/>web page on port 3456"]
+        volumio["Volumio<br/>music library, queue, player screen"]
+        output["Volumio audio output<br/>volume, DSP, multiroom"]
+        data[("Station list, logos,<br/>backups, settings")]
+    end
+
+    browser(["Browser on your network"])
+    internet(["Internet:<br/>station logos, album artwork, updates"])
+
+    dongle --> fm
+    dongle --> dab
+    dongle --> tools
+    fm --> rds
+    fm -- "audio" --> output
+    dab -- "audio" --> output
+    rds -- "name, text" --> plugin
+    dab -- "text, pictures" --> plugin
+    tools -- "stations, gain" --> plugin
+    plugin <--> volumio
+    plugin <--> manager
+    plugin <--> data
+    manager <--> browser
+    plugin <--> internet
+```
+
+The dongle feeds the plugin's receiver programs. Sound goes to Volumio's audio output; names, text and pictures go to the plugin, which hands them to Volumio's library and player screen and keeps the station list. The Station Manager is the plugin's own web page.
+
 ## Where to start
 
 | If you want to | Read |
