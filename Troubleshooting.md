@@ -132,7 +132,7 @@ Set **FM Level** or **DAB Level** in the plugin's settings to a lower value, the
 
 ### Loud passages on FM sound distorted
 
-Stop the station and look in the log for the line beginning `Sound of FM`. If it says "cut off at full scale", the station is louder than the level leaves room for: set **FM Level** to -3 dB or lower. If it says "stayed below full scale", the distortion comes from reception: see *FM is noisy* above.
+Stop the station and look in the log for the line beginning `Sound of FM`. If it says "cut off at full scale", the station is louder than the level leaves room for: set **FM Level** to -3 dB or lower. If it says "stayed below full scale", or "touched full scale now and then, too seldom to hear", the distortion comes from reception: see *FM is noisy* above.
 
 ---
 
@@ -218,4 +218,5 @@ Ask in the [community thread](https://community.volumio.com/t/plugin-fm-dab-radi
 - the plugin version (Station Manager > Maintenance > Plugin Update) and the Volumio version,
 - the player (for example Raspberry Pi 4) and the dongle (make and model),
 - what you did and what happened, with the message shown if there was one,
-- a log: at `http://<player address>/dev`, **Send Log or bug report** right after the problem gives a link to paste.
+- a log: at `http://<player address>/dev`, **Send Log or bug report** right after the problem gives a link to paste,
+- where reception or the dongle is in question, a [dongle report](Dongle-Report) (Station Manager > Maintenance): its summary pasted into the post, the file by a link.

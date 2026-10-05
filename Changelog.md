@@ -2,6 +2,18 @@
 
 What changed in each version of the plugin, newest first. Versions are published as pre-releases on GitHub (the *Preview* update channel) before they reach the Volumio plugin store; see [Updating the Plugin](Updating-the-Plugin).
 
+### v1.4.2
+- **Dongle Report** (Station Manager > Maintenance). Runs the plugin's own measurements on
+  the dongle that is plugged in and puts what they find into one ZIP file: what the dongle
+  says it is, its tuner and gain steps, whether it loses samples, the survey of the FM
+  band a scan is made from, the gain for the strongest stations, and, if wanted, short
+  recordings of what the dongle delivers. For when a dongle misbehaves, and to tell the
+  project how a dongle does that it has not seen. A summary can be read on the page. See
+  https://github.com/foonerd/rtlsdr-radio/wiki/Dongle-Report
+- The line in the log about a station's sound tells a few samples at full scale (what a
+  resampler makes of a broadcast that is already as loud as it can be) from sound that
+  was cut off: "touched full scale now and then, too seldom to hear" for the first
+
 ### v1.4.1
 - **FM Level and DAB Level.** Two new settings, each from 0 dB (the default, as before)
   down to -12 dB, for a player on which the radio is louder than the other sources.

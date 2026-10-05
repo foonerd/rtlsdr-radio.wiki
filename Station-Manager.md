@@ -70,6 +70,7 @@ Deleted stations are kept here until purged. **Restore** puts a station back in 
 | Import / Export Stations | CSV files | [CSV Import and Export](CSV-Import-and-Export) |
 | Station Logos | How many stations have a logo; fetching them again | [Station Logos](Station-Logos) |
 | Plugin Update | The installed version, the update channel, installing and going back | [Updating the Plugin](Updating-the-Plugin) |
+| Dongle Report | The plugin's measurements on the dongle that is plugged in, as one file to send | [Dongle Report](Dongle-Report) |
 
 ## Artwork Block List
 
@@ -79,4 +80,4 @@ One phrase per line. Text from a station that matches a phrase is not looked up 
 
 ## While something uses the dongle
 
-Scans and antenna tools need the dongle. A scan started while a station plays asks in Volumio whether to stop the station first; an antenna tool stops it. A scan shows its progress as a percentage; the station that is playing is marked in its list.
+Scans, antenna tools and the dongle report need the dongle. A scan started while a station plays asks in Volumio whether to stop the station first; an antenna tool stops it, and the dongle report asks on the page before it does. A scan shows its progress as a percentage; the station that is playing is marked in its list.

@@ -25,6 +25,7 @@ A request that fails is answered with a status of 400 or above and a JSON body t
 | CSV import | `{ "error": "Validation failed", "errors": [{ "line": 3, "message": "<problem>" }] }`. A list that cannot be saved gives `{ "success": false, "error": "<message>", "type": "...", "operation": "..." }`. |
 | Logos | `{ "error": "<code>" }`, where the code is a short word such as `no-station` or `too-small`. Some codes come with `message` or further members. |
 | Updates | `{ "error": { "code": "<code>", "message": "<text>" } }`. On install and rollback the body is the update view with this `error` added. |
+| Dongle report | As for updates: `{ "error": { "code": "<code>", "message": "<text>" } }`, on `start` added to the report view. |
 | `GET /logos/:file` | Status 404 with an empty body. |
 | Event streams | Before the stream starts, a JSON error body as above. Once it has started, problems are reported as events. |
 
@@ -81,6 +82,11 @@ A request that fails is answered with a status of 400 or above and a JSON body t
 | Updates | POST | `/api/update/channel` | Choose the update channel |
 | Updates | POST | `/api/update/install` | Install the version on offer |
 | Updates | POST | `/api/update/rollback` | Put back the version installed before the last update |
+| Dongle report | GET | `/api/dongle-report` | How far a report is, or what the last one found |
+| Dongle report | POST | `/api/dongle-report/start` | Make a report on the dongle that is plugged in |
+| Dongle report | POST | `/api/dongle-report/cancel` | Stop the report being made |
+| Dongle report | GET | `/api/dongle-report/summary` | The summary of the last report, as text |
+| Dongle report | GET | `/api/dongle-report/download` | The last report as a ZIP file |
 | Translations | GET | `/api/language` | The player's language |
 | Translations | GET | `/api/i18n/:lang` | The texts of the interface in one language |
 | Block list | GET | `/api/blocklist` | The artwork block list |
@@ -1316,6 +1322,95 @@ Puts back the version that was installed before the last update. The answer come
 | `no-previous` | No previous version is kept. |
 
 **Side effects:** as for an install: backups are made, the version now installed is kept as the new previous version, the player's plugin manager installs the kept version, and the Volumio backend is restarted.
+
+## Dongle report
+
+A report on the dongle that is plugged in: the plugin runs its own tools on it one after another and packs what they find into a ZIP file. What the report does and holds is described under [Dongle Report](Dongle-Report). It is made in the background; the endpoints answer with the report view:
+
+```json
+{
+  "phase": "running",
+  "step": 3,
+  "of": 6,
+  "at": "survey",
+  "doing": "surveying the FM band",
+  "error": null,
+  "startedAt": "2026-10-05T06:35:53.241Z",
+  "endedAt": null,
+  "summary": null,
+  "zip": null
+}
+```
+
+| Member | Type | Meaning |
+| --- | --- | --- |
+| `phase` | string | `idle` (none made since the plugin started), `running`, `done`, `failed` or `cancelled`. |
+| `step`, `of` | number | The step being worked on and how many there are: 6 with recordings, 5 without. |
+| `at` | string or null | The step's name: `test`, `selftest`, `survey`, `gains`, `record`, `together`. |
+| `doing` | string or null | The same in words, in English. |
+| `error` | object or null | `{ code, message }` when the report failed or was cancelled. |
+| `startedAt`, `endedAt` | string or null | When the report was started and when it ended. |
+| `summary` | object or null | When done: `device`, `tuner`, `gainSteps`, `lostBytes`, `selftest` (boolean), `stations`, `sensitivity`, `overloaded` and `slices` (FM slices in which the gain was taken down, of how many), `recordings`, `problems` (list of strings). |
+| `zip` | object or null | When done: `{ name, bytes }` of the file to download. |
+
+| `error.code` | When |
+| --- | --- |
+| `no-dongle` | No dongle answered. |
+| `busy` | A report is being made already. |
+| `in-use` | A scan or an antenna tool has the dongle. |
+| `interrupted` | The dongle was taken for something else while the report was being made, a station for instance. |
+| `cancelled` | The report was cancelled. |
+| `failed` | Anything else; `message` says what. |
+
+### `GET /api/dongle-report`
+
+**Response:** 200, the report view.
+
+**Errors:** none.
+
+**Side effects:** none.
+
+### `POST /api/dongle-report/start`
+
+Starts a report. The answer comes at once; the work goes on in the background.
+
+**Request body:**
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `recordings` | boolean | no | `false` leaves the recordings out. Default: with recordings. |
+
+**Response:** 200, the report view with `phase` `running`.
+
+**Errors:** 409, the report view with `error` added: `busy` or `in-use`.
+
+**Side effects:** a station the plugin is playing is stopped. The dongle is in use until the report ends. The report before this one and its file are removed.
+
+### `POST /api/dongle-report/cancel`
+
+**Request:** no body.
+
+**Response:** 200, the report view, once the dongle is free again: `phase` is `cancelled` if a report was being made, unchanged otherwise.
+
+**Errors:** none.
+
+**Side effects:** the tool that is running is stopped.
+
+### `GET /api/dongle-report/summary`
+
+**Response:** 200, `text/plain`: the summary of the last report.
+
+**Errors:** 404 `{ "error": { "code": "no-report", "message": "no report has been made" } }`.
+
+**Side effects:** none.
+
+### `GET /api/dongle-report/download`
+
+**Response:** 200, the ZIP file of the last report, sent as an attachment named `dongle-report-<date>-<time>.zip`.
+
+**Errors:** 404 `no-report`, as above.
+
+**Side effects:** none.
 
 ## Translations
 

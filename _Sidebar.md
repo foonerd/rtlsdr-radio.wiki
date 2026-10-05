@@ -18,6 +18,7 @@
 
 **Hardware**
 - [Dongles](Dongles)
+- [Dongle Report](Dongle-Report)
 - [Antennas](Antennas)
 - [Antenna Positioning Tools](Antenna-Positioning-Tools)
 - [Antenna Design Guide](Antenna-Design-Guide)

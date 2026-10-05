@@ -42,6 +42,10 @@ DAB is not affected: both E4000 dongles received the ensembles measured at least
 
 The other tuners RTL-SDR dongles are built with (FC0012, FC0013) are driven by the same library, and the plugin takes whatever gain steps a tuner offers, but they have not been tried.
 
+## A dongle that is not in the table
+
+Make a [dongle report](Dongle-Report) with it and send it to the project through the [community thread](https://community.volumio.com/t/plugin-fm-dab-radio-rtl-sdr/74311). It holds what the table above was made from.
+
 ## How the plugin tells dongles apart
 
 A gain measured for an FM station belongs to the dongle it was measured with. The plugin recognises a dongle by what it reports over USB (its name, serial number and the port it is in) and measures again when that changes. Many generic sticks report the same name and the same serial number; two of those in the same port look like one dongle, and the kept gains are then used for up to a week.
