@@ -1350,7 +1350,7 @@ A report on the dongle that is plugged in: the plugin runs its own tools on it o
 | `doing` | string or null | The same in words, in English. |
 | `error` | object or null | `{ code, message }` when the report failed or was cancelled. |
 | `startedAt`, `endedAt` | string or null | When the report was started and when it ended. |
-| `summary` | object or null | When done: `device`, `tuner`, `gainSteps`, `lostBytes`, `selftest` (boolean), `stations`, `sensitivity`, `overloaded` and `slices` (FM slices in which the gain was taken down, of how many), `recordings`, `problems` (list of strings). |
+| `summary` | object or null | When done: `device`, `tuner`, `gainSteps`, `lostBytes`, `selftest` (boolean), `stations`, `sensitivity`, `overloaded` and `slices` (FM slices in which the gain was taken down, of how many), `mirrors` (channels refused as a tuner's mirror), `recordings`, `problems` (list of strings). |
 | `zip` | object or null | When done: `{ name, bytes }` of the file to download. |
 
 | `error.code` | When |

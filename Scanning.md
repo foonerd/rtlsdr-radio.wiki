@@ -12,9 +12,11 @@ A scan measures every channel of the FM band and keeps the ones that are station
 - A channel counts as a station when
   - it holds more power than the channels next to it,
   - its carrier lies on the channel,
-  - the 19 kHz pilot that every stereo station sends stands clear of the noise for the whole time it is listened to, and
-  - the pilot is still there when the gain is lowered.
-- That last check tells stations from the signals a tuner manufactures when a very strong station nearby overloads it. Such signals look like stations, pilot included, but go when the gain is lowered; a station does not.
+  - the 19 kHz pilot that every stereo station sends stands clear of the noise for the whole time it is listened to,
+  - the pilot is still there when the gain is lowered, and
+  - where the channel looks like the tuner's mirror of a stronger station, the pilot is still there with the tuner set elsewhere.
+- The check with the gain lowered tells stations from the signals a tuner manufactures when a very strong station nearby overloads it. Such signals look like stations, pilot included, but go when the gain is lowered; a station does not.
+- The last check is for tuners that deliver every station a second time, weaker, as far on the other side of the frequency they are set to (the E4000; see [Dongles](Dongles#the-e4000s-mirror)). A channel that is largely such a copy of a stronger one is listened to once more with the tuner set half a megahertz beside it: a station is still there, a copy has moved away with the tuning. A station that had a copy lying on it is kept, with the reception level it shows by itself. With other tuners the check finds nothing to look at and costs no time.
 - Each station found is given a reception level from 1 to 5, the same measure the player shows while a station plays.
 
 ```mermaid
@@ -27,7 +29,11 @@ flowchart TD
     pilot -- "no" --> none
     pilot -- "yes" --> again{"Pilot still there<br/>at a lower gain?"}
     again -- "no" --> ghost["Made in the tuner by a<br/>strong station nearby: not listed"]
-    again -- "yes" --> station["A station: listed<br/>with its reception level"]
+    again -- "yes" --> mirror{"Largely the mirror of a<br/>stronger station?"}
+    mirror -- "no" --> station["A station: listed<br/>with its reception level"]
+    mirror -- "yes" --> moved{"Pilot still there with<br/>the tuner set elsewhere?"}
+    moved -- "no" --> copy["The tuner's mirror of<br/>another station: not listed"]
+    moved -- "yes" --> station
     station --> rds{"Strong enough<br/>for RDS?"}
     rds -- "yes" --> code["Listened to for its RDS code,<br/>which finds its name and logo"]
     rds -- "no" --> later["Name and logo follow<br/>when the station is played"]

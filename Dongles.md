@@ -25,7 +25,7 @@ The following were measured one after another on one player with one antenna, wi
 | Generic blue stick | R820T | 51 ppm | 28 | |
 | Generic black stick | R820T | 51 ppm | 28 | |
 | Nooelec NESDR SMArt XTR v5 | E4000 | under 1 ppm | 28 | 14 gain steps, the top ones 5 and 8 dB apart. Repeats every station about 24 dB weaker at a mirror place (see below) |
-| Nooelec NESDR XTR+ | E4000 | under 1 ppm | 27, and 2 that are not stations | As the SMArt XTR, the mirror copy about 22 dB down; the scan listed two such copies as stations (see below). Names itself as a generic "RTL2838UHIDIR" |
+| Nooelec NESDR XTR+ | E4000 | under 1 ppm | 28 | As the SMArt XTR, the mirror copy about 22 dB down (see below). Names itself as a generic "RTL2838UHIDIR" |
 
 On DAB the dongles did not differ much: the ensembles measured were received alike by the seven R820T and R828D dongles and at least as well by the two E4000 ones, and DAB stations played on each.
 
@@ -33,10 +33,12 @@ All of them were used with the PPM correction at 0.
 
 ### The E4000's mirror
 
-An E4000 tuner brings the band straight down to zero frequency, and what it delivers contains every station twice: where it is, and 22 to 24 dB weaker at the same distance on the other side of the frequency the tuner is set to. The R820T dongles measured here keep such a copy 50 to 60 dB down. Most of the time this goes unnoticed, since a copy that much weaker is covered by whatever station it lands on. It shows in two ways:
+An E4000 tuner brings the band straight down to zero frequency, and what it delivers contains every station twice: where it is, and 22 to 24 dB weaker at the same distance on the other side of the frequency the tuner is set to. The R820T dongles measured here keep such a copy 50 to 60 dB down. Most of the time this goes unnoticed, since a copy that much weaker is covered by whatever station it lands on. It matters where one station is very much stronger than the rest:
 
-- **A station is measured weaker than it is.** On the test site one station arrives about 37 dB above the others. During the scan its copy landed on another station, which was measured 9 to 14 dB weaker than with the other dongles. It was still found.
-- **A copy is listed as a station.** With the NESDR XTR+ the scan at the Balanced setting listed two stations that are not on the air, at the mirror places of two strong stations where the band happens to be empty. Such an entry carries the strong station's stereo pilot, so the scan takes it for a station. It is recognised by where it sits (as far from the middle of the scan's 2 MHz slice as a strong station on the other side) and by not being a station when played. Delete the entry in the Station Manager. The SMArt XTR listed none at Balanced and Sensitive.
+- **A copy where the band is empty** carries the strong station's stereo pilot and looks like a station. With the NESDR XTR+ a scan listed two such entries before version 1.4.3.
+- **A copy on a weaker station** covers it: on the test site, where one station arrives about 37 dB above the others, the station its copy landed on was measured 9 to 14 dB weaker than with the other dongles.
+
+Since version 1.4.3 the scan recognises both. A channel that is largely the turned-over copy of a stronger one is listened to once more with the tuner set elsewhere: a copy is gone then and is not listed, a station is still there and is listed with the reception level it shows by itself (see [Scanning](Scanning#fm-scan)).
 
 DAB is not affected: both E4000 dongles received the ensembles measured at least as well as the others.
 

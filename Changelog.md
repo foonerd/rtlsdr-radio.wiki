@@ -2,6 +2,19 @@
 
 What changed in each version of the plugin, newest first. Versions are published as pre-releases on GitHub (the *Preview* update channel) before they reach the Volumio plugin store; see [Updating the Plugin](Updating-the-Plugin).
 
+### v1.4.3
+- **FM scan with an E4000 dongle (the Nooelec "XTR" models): the tuner's mirror of a
+  strong station is no longer listed as a station.** Such a tuner delivers every
+  station a second time, weaker, as far on the other side of the frequency it is set
+  to, stereo pilot and all; where the band was empty there, the scan took the copy for
+  a station. A channel that is largely such a copy is now listened to once more with
+  the tuner set elsewhere: a copy is gone then, a station is still there. A station
+  that had a copy lying on it is listed with the reception level it shows by itself.
+  Nothing changes for other tuners, which make no such copies
+- Dongle Report: the mirrors refused are named in the summary; the last report stays on
+  offer after the player has been restarted; a dongle without a serial number is named
+  without the empty "SN:"
+
 ### v1.4.2
 - **Dongle Report** (Station Manager > Maintenance). Runs the plugin's own measurements on
   the dongle that is plugged in and puts what they find into one ZIP file: what the dongle

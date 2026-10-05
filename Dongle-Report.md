@@ -18,7 +18,7 @@ Open the [Station Manager](Station-Manager), go to **Maintenance**, and find **D
 
 **Cancel** stops a report that is being made. Starting a station while a report is being made also ends it: the station takes the dongle. A scan or an antenna tool that is running is not interrupted; the report is refused until it has finished.
 
-The last report can be downloaded until the next one is made or the player's software is restarted. Its files lie in `/data/rtlsdr_radio_report` on the player and are removed when the next report is made or the plugin is uninstalled.
+The last report is kept on the player, in `/data/rtlsdr_radio_report`, and stays on offer on this page until the next one is made or the plugin is uninstalled.
 
 ## What it does
 
@@ -72,5 +72,6 @@ The ZIP file with recordings is too large for most forums, and the [community th
 | Gain chosen, taken down for overload | In how many 2 MHz slices of the band the tuner had to be turned down because a strong station made it invent signals |
 | Stations | How many stations a scan lists at the Balanced (+8 dB), Sensitive (+5) and Very sensitive (+3) settings |
 | Made in the tuner | Channels that looked like stations and were refused because they went away with the overload |
+| Tuner's mirrors | Channels that looked like stations and were refused as the tuner's mirrored copy of a stronger station (see [Dongles](Dongles#the-e4000s-mirror)) |
 | Stations table | For each station: how far its stereo pilot stands above the noise (and in its weakest moment), how far its carrier is from the channel's centre, and its power |
 | Problems | Anything that did not go as it should while the report was made |
