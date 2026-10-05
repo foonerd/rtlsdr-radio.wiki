@@ -24,12 +24,17 @@ The following were measured one after another on one player with one antenna, wi
 | Generic blue stick | R820T | 14 ppm | 27 | |
 | Generic blue stick | R820T | 51 ppm | 28 | |
 | Generic black stick | R820T | 51 ppm | 28 | |
+| Nooelec NESDR SMArt XTR v5 | E4000 | under 1 ppm | 28 | 14 gain steps, the top ones 5 and 8 dB apart. Repeats every station about 24 dB weaker at a mirror place (see below) |
 
-On DAB the dongles did not differ: the ensembles measured were received alike by all seven, and DAB stations played on each.
+On DAB the dongles did not differ much: the ensembles measured were received alike by the seven R820T and R828D dongles and at least as well by the E4000 one, and DAB stations played on each.
 
 All of them were used with the PPM correction at 0.
 
-Two dongles with an E4000 tuner, the Nooelec NESDR SMArt XTR and the NESDR XTR+, have played FM and DAB stations with the plugin without a fault. They have not been measured side by side with the others yet. The other tuners RTL-SDR dongles are built with (FC0012, FC0013) are driven by the same library, and the plugin takes whatever gain steps a tuner offers, but they have not been tried.
+### The E4000's mirror
+
+An E4000 tuner brings the band straight down to zero frequency, and what it delivers contains every station twice: where it is, and about 24 dB weaker at the same distance on the other side of the frequency the tuner is set to. The R820T dongles measured here keep such a copy 50 to 60 dB down. Most of the time this goes unnoticed, since a copy 24 dB down is weaker than whatever station it lands on. It shows where one station is very much stronger than the rest: on the test site, where one station arrives about 37 dB above the others, the station its copy landed on during the scan was measured 14 dB weaker than with the other dongles. It was still found, and the scan listed the same stations as with the R820T dongles at the Balanced and Sensitive settings. DAB is not affected.
+
+A second dongle with an E4000 tuner, the Nooelec NESDR XTR+, has played FM and DAB stations with the plugin without a fault and has not been measured yet. The other tuners RTL-SDR dongles are built with (FC0012, FC0013) are driven by the same library, and the plugin takes whatever gain steps a tuner offers, but they have not been tried.
 
 ## How the plugin tells dongles apart
 
