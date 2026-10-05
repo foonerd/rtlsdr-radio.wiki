@@ -2,6 +2,12 @@
 
 Volumio offers plugin updates in its own plugin list. The plugin can also be updated from the [Station Manager](Station-Manager) under **Maintenance > Plugin Update**, which additionally gives access to versions that are still being tested.
 
+## From Volumio's plugin pages
+
+An installed plugin is updated with **Update**. The button appears on the plugin's entry, in the plugin store's list and under *Installed Plugins*, when a newer version is offered.
+
+The **Install v...** buttons in the plugin's *Details* dialog are for a first installation. For a plugin that is already installed, Volumio refuses them with "Plugin rtlsdr_radio already exists". Nothing has to be uninstalled to update: close the dialog and use **Update**.
+
 ## Channels
 
 | Channel | Where the versions come from | For |

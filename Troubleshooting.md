@@ -166,6 +166,10 @@ Changes to station rows are saved only when you press save (on the row, above th
 
 ## Updates, backups and lists
 
+### "Plugin rtlsdr_radio already exists" when installing a newer version
+
+The message comes from Volumio, for an **Install** button used on a plugin that is already installed: the *Install v...* buttons in the plugin's *Details* dialog are for a first installation. Use **Update** on the plugin's entry instead. Nothing has to be uninstalled. See [Updating the Plugin](Updating-the-Plugin#from-volumios-plugin-pages).
+
 ### The Station Manager offers no update, or stays on Stable
 
 Beta and Preview apply only with *Plugins Test Mode* switched on at `http://<player address>/dev`. The plugin store answers only players signed in to MyVolumio. See [Updating the Plugin](Updating-the-Plugin).
