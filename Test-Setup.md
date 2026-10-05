@@ -29,7 +29,7 @@ One antenna in one position was used for all dongles. The screenshots in this wi
 
 ## How the dongles were measured
 
-Each dongle on the [Dongles](Dongles) page went through the same steps, one after another; the seven with R820T and R828D tuners on one day, the E4000 one two days later:
+Each dongle on the [Dongles](Dongles) page went through the same steps, one after another; the seven with R820T and R828D tuners on one day, the two with an E4000 tuner two days later:
 
 1. **FM band survey.** The plugin's own survey (`fn-rtl-gain`, the tool an FM scan runs) over 87.5 to 108 MHz: the gain it settles on in each 2 MHz slice, and for every channel its power, the height of its stereo pilot above the noise, and whether the pilot survives a lower gain. The number of FM stations in the table is what an FM scan lists from that survey at the *Balanced* sensitivity (+8 dB).
 2. **Gain for single stations**, as measured before a station is played, for six stations across the band.
@@ -56,6 +56,6 @@ Each dongle on the [Dongles](Dongles) page went through the same steps, one afte
 
 ## What has not been tested
 
-- Dongles with FC0012 and FC0013 tuners. Of the E4000 tuner, one dongle has been measured and a second has only played stations.
+- Dongles with FC0012 and FC0013 tuners.
 - Boards other than the Raspberry Pi 5 for reception figures and timings. The binaries for the other targets are built and checked to start; slower boards take longer to scan and to start a station.
 - FM bands and rasters other than Europe's, beyond the scan's arithmetic.
