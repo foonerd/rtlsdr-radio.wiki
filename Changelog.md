@@ -2,6 +2,14 @@
 
 What changed in each version of the plugin, newest first. Versions are published as pre-releases on GitHub (the *Preview* update channel) before they reach the Volumio plugin store; see [Updating the Plugin](Updating-the-Plugin).
 
+### v1.4.1
+- **FM Level and DAB Level.** Two new settings, each from 0 dB (the default, as before)
+  down to -12 dB, for a player on which the radio is louder than the other sources.
+  They apply from the next station played
+- When a station ends, the log says whether its sound stayed below full scale or how
+  many samples were cut off there ("Sound of FM 100.0 MHz, level 0 dB: stayed below
+  full scale"). It is what to look at when loud passages sound distorted
+
 ### v1.4.0
 - The version submitted to the Volumio plugin store. It carries everything since
   1.3.12, the version the store had before, and is the same in function as 1.3.31.

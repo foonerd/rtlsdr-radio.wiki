@@ -124,6 +124,14 @@ RDS needs clearly better reception than listening does. A station that plays wit
 
 Since version 1.3.27 FM plays at the level of DAB and of music tracks. Before, it was 7 to 11 dB quieter. If you had turned the volume up for FM, turn it back.
 
+### The radio is louder than my other sources
+
+Set **FM Level** or **DAB Level** in the plugin's settings to a lower value, then play a station again. See [Gain, Frequency and Loudness](Gain-Frequency-and-Loudness#loudness).
+
+### Loud passages on FM sound distorted
+
+Stop the station and look in the log for the line beginning `Sound of FM`. If it says "cut off at full scale", the station is louder than the level leaves room for: set **FM Level** to -3 dB or lower. If it says "stayed below full scale", the distortion comes from reception: see *FM is noisy* above.
+
 ---
 
 ## Names, logos and artwork
@@ -190,7 +198,7 @@ The radio plays through Volumio's audio output like everything else. If a DSP pl
 
 ## Looking at the log
 
-The plugin writes what it does to the player's log, each line marked `[RTL-SDR Radio]`: the gain it measured, each slice of an FM scan, why a station was stopped.
+The plugin writes what it does to the player's log, each line marked `[RTL-SDR Radio]`: the gain it measured, each slice of an FM scan, why a station was stopped, whether a station's sound stayed below full scale.
 
 - **In the browser**: open `http://<player address>/dev` and start **Live Log**, then repeat what fails.
 - **Over SSH** (switch SSH on at the same page):

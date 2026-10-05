@@ -43,6 +43,7 @@ The regions are listed under [Scanning](Scanning#fm-regions).
 | FM Scan Sensitivity | How far a station's stereo pilot must stand above the noise to be listed: +15, +10, +8, +5 or +3 dB | Balanced (+8 dB) |
 | FM Oversampling | Four times oversampling in the receiver, which reduces distortion on strong signals. Applied at the 171 kHz sample rate only. | off |
 | FM Sample Rate | The receiver's rate: 171 kHz (best for RDS), 200, 240 or 300 kHz (more audio bandwidth, less reliable RDS) | 171 kHz |
+| FM Level | How loud FM plays: 0 dB (full level, as DAB and most music) down to -12 dB. Applies from the next station played. | 0 dB |
 | Scan FM Stations | Starts an FM scan | |
 
 See [Gain, Frequency and Loudness](Gain-Frequency-and-Loudness) and [Scanning](Scanning).
@@ -54,6 +55,7 @@ See [Gain, Frequency and Loudness](Gain-Frequency-and-Loudness) and [Scanning](S
 | Automatic DAB gain | The gain is measured every time a station is tuned | on |
 | DAB Gain | The gain used when automatic gain is off, 0 to 100 | 80 |
 | PPM Correction | Correction for the dongle's crystal, in parts per million. Leave at 0: the decoder finds and follows the error by itself up to about 140 ppm. | 0 |
+| DAB Level | How loud DAB plays: 0 dB (as the station sends it) down to -12 dB. Applies from the next station played. | 0 dB |
 | Scan DAB Stations | Starts a DAB scan (about three minutes) | |
 
 ## Artwork Settings

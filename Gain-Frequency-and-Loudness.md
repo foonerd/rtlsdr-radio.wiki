@@ -56,6 +56,14 @@ FM reception does not use the setting: an FM station is wide enough that such an
 
 FM, DAB and your own music therefore need about the same volume setting.
 
+### Taking FM or DAB down
+
+How loud "about the same" is depends on what else you play: broadcasters run FM and DAB at a high level, and web radio or quietly mastered music can sit well below it. **FM Level** and **DAB Level** in the settings take a band down by 1 to 12 dB. At 0 dB, the default, nothing is changed. There is no setting above 0: both bands already arrive just below full scale, and anything more would be cut off.
+
+A lower FM Level also gives room to a station that modulates more than the standard allows, whose loudest passages would otherwise be cut off at full scale. Whether that happened is in the log: when a station ends, a line says that its sound "stayed below full scale" or how many samples were "cut off at full scale".
+
+A new level applies from the next station played.
+
 ## FM receiver options
 
 | Setting | What it does |
