@@ -71,7 +71,7 @@ Set the FM region. Where stations sit on odd tenths with 200 kHz spacing (88.1, 
 
 Next to a very strong transmitter a tuner can produce copies of that station on other frequencies. The scan checks for this and discards them; if one slips through at the most sensitive setting, delete it in the Station Manager, or scan at *Balanced*.
 
-A dongle with an **E4000 tuner** (the Nooelec "XTR" models) makes a faint mirrored copy of every station, and the scan can list the copy of a strong station as a station of its own. Played, such an entry gives only noise. Delete it in the Station Manager. See [Dongles](Dongles#the-e4000s-mirror).
+A dongle with an **E4000 tuner** (the Nooelec "XTR" models) makes a faint mirrored copy of every station, and the scan can list the copy of a strong station as a station of its own. If an entry turns out not to be a station when played, delete it in the Station Manager. See [Dongles](Dongles#the-e4000s-mirror).
 
 ### Faint FM stations come and go between scans
 
