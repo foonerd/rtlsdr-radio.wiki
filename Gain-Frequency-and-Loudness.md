@@ -8,7 +8,8 @@ Gain is the amplification in the dongle's tuner, before the signal is converted 
 
 ### Automatic gain (the default)
 
-- **FM**: the gain is measured once per station, when the station is first played, and kept with the station. It is measured again after a week, and at once when another dongle is plugged in or the dongle is moved to another USB port.
+- **FM**: the gain is measured once per station, when the station is first played, and kept with the station. It is measured again after a week, and at once when another dongle is plugged in, the dongle is moved to another USB port, or the *FM Sample Rate* is changed.
+- It is measured on exactly the part of the band the receiver takes in for that station, which is wider than the station and lies to one side of it: 1.4 MHz at the 171 kHz sample rate, 1.9 MHz at 240 kHz, 2.4 MHz at 300 kHz. A strong station anywhere in that part counts, not only one next to the station played.
 - **DAB**: the gain is measured every time a station is tuned.
 - In both cases the gain is set to the highest step of the tuner at which next to none of the samples touch the ends of the converter's range.
 
@@ -18,7 +19,11 @@ A very strong station can overload the tuner from outside the part of the band b
 
 So for FM the tuner is checked as well. The part of the band in view is compared with how it looks at a gain 20 dB lower, where the tuner has room to spare, and the highest gain is taken at which it still looks the same. Where the answer lies right next to that reference, the reference is checked in its turn against one further down.
 
-The FM scan adds a second defence: every candidate station is looked at once more at a lower gain. A real station keeps its pilot; a signal made in the tuner loses it and is not listed.
+"Looks the same" is judged by the stations themselves: those that are there at both gains show how much the gain really changed, and a signal that changes by 6 dB more or less than they do was made in the tuner. The names of the tuner's gain steps are not relied on. They are not always true: on an E4000 tuner the step named 29 to 34 dB adds 0.1 dB, and the one named 34 to 42 dB adds 6.3. Only one thing is still read from the names: if all stations rise by 12 dB less than the names say, the tuner is holding them all down.
+
+Some tuners (the E4000) leave noise of their own around the exact frequency they are set to. It does not change with the gain and is not a signal; 25 kHz either side of that point is left out of the comparison.
+
+The FM scan adds a second defence: every candidate station is looked at once more at a lower gain, for as long as the first time. A real station keeps its pilot; a signal made in the tuner loses it (it falls by more than 10 dB, or is not there at all) and is not listed.
 
 ### Setting the gain by hand
 

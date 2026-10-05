@@ -118,6 +118,10 @@ About six seconds is normal for DAB: the gain is measured, the decoder synchroni
 - Leave *Automatic FM gain* on.
 - If a strong station sounds distorted, try *FM Oversampling* with the 171 kHz sample rate.
 
+### A station near a very strong one is distorted with automatic gain
+
+Before version 1.4.5 the gain for a station was measured on a narrower part of the band than the receiver takes in. A very strong station up to 1.8 MHz above the one played could go unnoticed, and the station was then played with far too much gain: harsh, noisy sound that a lower manual gain cured. From 1.4.5 the gain is measured on the receiver's own part of the band. Each station is measured afresh the first time it is played after the update. If a station is still distorted, a [dongle report](Dongle-Report) shows the gain chosen for it.
+
 ### No station name or text on an FM station
 
 RDS needs clearly better reception than listening does. A station that plays with a little noise often delivers no RDS at all. Name the station yourself in the Station Manager; its logo is then found by the name.

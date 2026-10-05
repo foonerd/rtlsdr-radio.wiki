@@ -2,6 +2,25 @@
 
 What changed in each version of the plugin, newest first. Versions are published as pre-releases on GitHub (the *Preview* update channel) before they reach the Volumio plugin store; see [Updating the Plugin](Updating-the-Plugin).
 
+### v1.4.5
+- **FM: a station near a very strong one is no longer played overdriven.** The gain for
+  a station was measured on 1.2 MHz around it, while the receiver takes in up to 2.4 MHz
+  to one side. A very strong station inside the receiver's part and outside the
+  measured one went unnoticed, and the station was played with far too much gain (on
+  the test player: 81% of the samples cut off). The gain is now measured on exactly
+  what the receiver takes in. Every station is measured afresh when it is next played
+- **FM gain on dongles with an E4000 tuner** (the Nooelec "XTR" models) was 6 to 15 dB
+  lower than it should be, in the scan and when playing. Two causes, both measured: the
+  tuner's gain steps are not what they are named (the step named 29 to 34 dB adds
+  0.1 dB), and the tuner leaves noise of its own around the frequency it is set to.
+  The overload check now reads the gain change from the stations themselves and leaves
+  that noise out
+- FM scan: a real station beside a very strong one is no longer refused now and then as
+  "made in the tuner" (seen with an E4000 dongle), and a faint signal that the tuner
+  did make is refused at the sensitive settings too: with the gain lowered it has no
+  pilot left. The second look at lower gain is as long as the first
+- Dongle Report: the gain for the strongest stations is measured as it is for playing
+
 ### v1.4.4
 - FM scan with an E4000 dongle at the most sensitive setting (+3 dB): the second look at
   a channel that may be the tuner's mirror is now judged as the first one is, by the

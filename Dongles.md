@@ -24,8 +24,8 @@ The following were measured one after another on one player with one antenna, wi
 | Generic blue stick | R820T | 14 ppm | 27 | |
 | Generic blue stick | R820T | 51 ppm | 28 | |
 | Generic black stick | R820T | 51 ppm | 28 | |
-| Nooelec NESDR SMArt XTR v5 | E4000 | under 1 ppm | 28 | 14 gain steps, the top ones 5 and 8 dB apart. Repeats every station about 24 dB weaker at a mirror place (see below) |
-| Nooelec NESDR XTR+ | E4000 | under 1 ppm | 27 or 28 | As the SMArt XTR, the mirror copy about 22 dB down (see below). Names itself as a generic "RTL2838UHIDIR" |
+| Nooelec NESDR SMArt XTR v5 | E4000 | under 1 ppm | 28 | 14 gain steps; the two highest, named 5 and 8 dB, add 0.1 and 6.3 dB. Repeats every station about 24 dB weaker at a mirror place (see below) |
+| Nooelec NESDR XTR+ | E4000 | under 1 ppm | 28 | As the SMArt XTR, the mirror copy about 22 dB down (see below). Names itself as a generic "RTL2838UHIDIR" |
 
 On DAB the dongles did not differ much: the ensembles measured were received alike by the seven R820T and R828D dongles and at least as well by the two E4000 ones, and DAB stations played on each.
 
@@ -41,6 +41,8 @@ An E4000 tuner brings the band straight down to zero frequency, and what it deli
 Since version 1.4.3 the scan recognises both. A channel that is largely the turned-over copy of a stronger one is listened to once more with the tuner set elsewhere: a copy is gone then and is not listed, a station is still there and is listed with the reception level it shows by itself (see [Scanning](Scanning#fm-scan)).
 
 DAB is not affected: both E4000 dongles received the ensembles measured at least as well as the others.
+
+Two more things were measured on the E4000 and are allowed for since version 1.4.5 (see [Gain, Frequency and Loudness](Gain-Frequency-and-Loudness#the-overload-check-fm)): its gain steps are not what they are named, and it leaves noise of its own around the frequency it is set to. Both had made the plugin take the gain down where there was no need, by 6 to 15 dB.
 
 The other tuners RTL-SDR dongles are built with (FC0012, FC0013) are driven by the same library, and the plugin takes whatever gain steps a tuner offers, but they have not been tried.
 
