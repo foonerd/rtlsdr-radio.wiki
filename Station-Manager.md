@@ -34,7 +34,7 @@ Each row is one station:
 | --- | --- |
 | Logo | Shows the station's logo, or an empty frame. A press opens the logo dialog; see [Station Logos](Station-Logos). |
 | Name | The name shown in Volumio. Type a name of your own to replace it. |
-| Frequency | Under the name of an FM station. |
+| Frequency | Under the name of an FM station. A press opens the tune dialog; see [Tuning an FM station](#tuning-an-fm-station). |
 | Signal | On the station that is playing: its reception level, from 1 to 5. |
 | Star | Marks the station as a favourite; favourites are listed under *Favorites* in Volumio. |
 | Eye | Hides the station from Volumio's lists without deleting it. |
@@ -49,6 +49,36 @@ Above the lists:
 
 ![The Rescan FM dialog: a fast scan or a detailed scan, with what each does](images/station-manager-rescan.png)
 - **Clear All FM / Clear All DAB** move every station of the list to the Recycle Bin, after confirmation.
+
+### Tuning an FM station
+
+A press on the frequency of an FM station opens the tune dialog. It is for a station the list has one channel off, for an entry on a frequency that holds nothing, and for trying the channels next to a weak station.
+
+![The tune dialog: the frequency with its step buttons, and the channels around the station as a scan would judge them](images/station-manager-tune.png)
+
+- **The arrows** go one channel down or up on your region's raster and play that frequency at once. A frequency typed into the field is played with **Listen** or the Enter key. While a frequency plays, the line under it shows the reception as the player reads it.
+- **Find best** looks at the channel the dialog is on and five channels either side, which takes a few seconds, and lists what a scan would say of each. Frequencies that other stations of your list hold are shown with their names. The nearest station that no other entry of your list holds is marked **Best**. A press on a row plays that frequency. A station that is playing through the dongle is stopped for the look; the dialog asks first, once.
+- **Keep** gives the station the frequency the dialog is on, and saves that at once. Its name, logo, favourite mark and play count stay with it, and the items of Volumio's queue that are this station follow it. If another station of the list holds that frequency, the dialog asks which of the two stays: the one being tuned (the other is then removed from the list) or the other (the one being tuned then goes to the Recycle Bin).
+- **Cancel** closes the dialog and changes nothing.
+- **Delete station** moves the station to the Recycle Bin, as the bin button of its row does.
+
+What the list of channels can say:
+
+| It says | Meaning |
+| --- | --- |
+| A station | A stereo pilot stands out from the noise by what your *FM Scan Sensitivity* asks, and the checks of a scan are passed. |
+| A station without a stereo pilot | No pilot, and a carrier that stands clear of the noise and carries a programme: a mono station. |
+| The station of the channel next to it | The channel passes for a station, and the one beside it shows the same station better. |
+| Spill of a far stronger station | A faint pilot beside a far stronger station, which is that station's. |
+| Covered by a stronger channel next to it | A channel right beside a far stronger one. It is not listened to; a station there could not be told from its neighbour. |
+| A carrier, off the channel | Something is received, centred well off this channel: usually the station of a neighbouring channel. |
+| Made in the tuner, not a station | The reading does not hold when the gain is lowered: a product of an overloaded tuner. |
+| The tuner's mirror of another station | The reading does not hold when the tuner is set elsewhere: an E4000 tuner's copy of a stronger station. |
+| Nothing | No pilot and no clear carrier. |
+
+The reception column gives the reading each channel is judged by, in dB, and for a station its level in dots as on the player. How a scan judges a channel is described under [Scanning](Scanning).
+
+Listening goes through Volumio's own queue: the frequency is played as an item at the end of it, with the gain and the sound of any station, and is not counted as a play. When the dialog closes, that item is removed and the player goes back to the item it was on, playing it again if it was playing.
 
 ### Adding a station by hand
 

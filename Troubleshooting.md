@@ -71,6 +71,8 @@ Choose **Detailed** for the scan (*FM Radio Settings > FM Scan*, or in the Stati
 
 The scan lists what it can recognise as a station, which is less than what is pleasant to hear: a station at one or two dots of five has a pilot or a carrier the scan can find and a sound that is mostly hiss. A higher *FM Scan Sensitivity* setting (Moderate, Conservative) lists only the stations received well. A weak station right beside a strong one may improve at the 171 kHz *FM Sample Rate*; see [Gain, Frequency and Loudness](Gain-Frequency-and-Loudness#fm-receiver-options).
 
+An entry can also sit one channel beside its station, or on a frequency that holds nothing. Press its frequency in the Station Manager: the tune dialog shows what each channel around it holds, plays any of them, and moves or deletes the entry. See [Station Manager](Station-Manager#tuning-an-fm-station).
+
 ### FM sounds brighter since version 1.4.6
 
 It should. Until then every region was received with the 75 µs de-emphasis of the Americas; Europe, Asia and Australia broadcast for 50 µs and now get it, which is up to 3 dB more treble above 5 kHz. If you prefer it softer, use your player's tone control or equaliser.
@@ -87,7 +89,7 @@ A dongle that tunes a few kilohertz off (most low-cost ones) needs nothing set: 
 
 ### The FM scan lists a station that is not there
 
-Next to a very strong transmitter a tuner can produce copies of that station on other frequencies. The scan checks for this and discards them; if one slips through at the most sensitive setting, delete it in the Station Manager, or scan at *Balanced*.
+Next to a very strong transmitter a tuner can produce copies of that station on other frequencies. The scan checks for this and discards them; if one slips through at the most sensitive setting, delete it in the Station Manager (its tune dialog says what the channel holds), or scan at *Balanced*.
 
 A dongle with an **E4000 tuner** (the Nooelec "XTR" models) makes a faint mirrored copy of every station. Before version 1.4.3 a scan could list the copy of a strong station as a station of its own; since then it checks for such copies. An entry left from an earlier scan that turns out not to be a station can be deleted in the Station Manager. See [Dongles](Dongles#the-e4000s-mirror).
 

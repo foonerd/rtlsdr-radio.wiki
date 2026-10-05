@@ -51,6 +51,10 @@ A request that fails is answered with a status of 400 or above and a JSON body t
 | Stations | POST | `/api/stations/purge` | Remove the stations in the recycle bin for good |
 | Scanning | POST | `/api/stations/scan-fm` | Start an FM scan |
 | Scanning | POST | `/api/stations/scan-dab` | Start a DAB scan |
+| Tuning | POST | `/api/tune/survey` | What a scan would say of the channels around an FM frequency |
+| Tuning | POST | `/api/tune/listen` | Play an FM frequency to be listened to |
+| Tuning | POST | `/api/tune/end` | Stop listening and put the player back |
+| Tuning | POST | `/api/tune/keep` | Give an FM station another frequency |
 | CSV | GET | `/api/csv/template/fm` | Download an FM template file |
 | CSV | GET | `/api/csv/template/dab` | Download a DAB template file |
 | CSV | GET | `/api/csv/export/fm` | Download the FM stations as CSV |
@@ -115,7 +119,9 @@ Reports what the plugin is doing with the tuner, how many stations it has, the r
   "dbVersion": 2,
   "serverPort": 3456,
   "fmScanDepth": "fast",
-  "signal": { "type": "fm", "level": 4, "percent": 72, "frequency": 94.9 },
+  "tune": null,
+  "fmBand": { "start": 87.5, "end": 108, "step_khz": 100 },
+  "signal": { "type": "fm", "level": 4, "percent": 72, "db": 33.4, "mono": false, "frequency": 94.9 },
   "scan": null,
   "timestamp": "2026-01-15T09:30:00.000Z"
 }
@@ -130,11 +136,13 @@ Reports what the plugin is doing with the tuner, how many stations it has, the r
 | `dbVersion` | number | Format version of the station list; `0` when the list carries none. |
 | `serverPort` | number | The port of this API. |
 | `fmScanDepth` | string | The kind of FM scan set: `fast` or `detailed`. |
+| `tune` | string or null | The frequency `POST /api/tune/listen` is playing, in MHz; `null` when nothing is being tried. |
+| `fmBand` | object | The FM band of the region set: `start` and `end` in MHz, `step_khz` the channel raster. |
 | `signal` | object or null | Reception of the station being played; `null` when none is played or no reading is there yet. See below. |
 | `scan` | object or null | `{ "type": "fm", "percent": 45 }` while an FM scan runs, `percent` from 0 to 100. `null` at all other times; a DAB scan reports no progress here. |
 | `timestamp` | string | When the answer was made. |
 
-While an FM station plays, `signal` is `{ "type": "fm", "level", "percent", "frequency" }`: `level` from 0 to 5, `percent` from 0 to 100, `frequency` in MHz as a number.
+While an FM station plays, `signal` is `{ "type": "fm", "level", "percent", "db", "mono", "frequency" }`: `level` from 0 to 5, `percent` from 0 to 100, `db` the reading behind the level in dB (`null` until there is one), `mono` whether that reading is of the carrier of a station without a stereo pilot, `frequency` in MHz as a number.
 
 While a DAB station plays, `signal` is `{ "type": "dab", "level", "percent", "station" }`: `level` and `percent` as the DAB decoder reports them, and `station` either `null` or the station being played:
 
@@ -375,6 +383,105 @@ Starts a scan of DAB Band III.
 **Errors:** 500 `{ "error": "Failed to start DAB scan" }`.
 
 **Side effects:** takes the tuner as described above. The scan is stopped if it has not finished within 300 seconds. A DAB scan removes no stations.
+
+## Tuning an FM station
+
+These four endpoints are what the tune dialog of the Station Manager works with.
+
+### `POST /api/tune/survey`
+
+Looks at the channels around a frequency, each of them listened to, and tells what a scan would say of each.
+
+**Request:**
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `frequency` | string or number | yes | The frequency to look around, in MHz. |
+| `station` | string or number | no | The frequency of the station being tuned, where it is not `frequency`. It is left out of `held` and marked `own`. |
+
+**Response:** 200, when the look is done (a few seconds).
+
+```json
+{
+  "frequency": "96.7",
+  "step_khz": 100,
+  "gain": 49.6,
+  "best": "96.6",
+  "channels": [
+    { "frequency": "96.6", "says": "stereo", "reading": 6.5, "level": 1, "mono": false, "offset": 687, "held": null, "own": false, "best": true },
+    { "frequency": "96.7", "says": "no pilot", "reading": 1.7, "level": null, "mono": false, "offset": -3929, "held": null, "own": true, "best": false },
+    { "frequency": "96.9", "says": "stereo", "reading": 8.5, "level": 1, "mono": false, "offset": -7470, "held": "Example FM", "own": false, "best": false }
+  ]
+}
+```
+
+`channels` holds the frequency asked for and five channels either side on the raster of the FM region, as far as the band goes.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `frequency` | string | The channel, in MHz. |
+| `says` | string | `stereo` or `mono` for a channel a scan would list. Otherwise why not: `beside` (the channel next to it shows the same station better), `spill` (what a far stronger station spills), `neighbour` (right beside a far stronger channel, and not listened to), `no pilot`, `off channel`, `made in the tuner`, `not there again`, `mirror`, or `unread` (the look did not reach it). |
+| `reading` | number or null | What the channel is judged by, in dB: the stereo pilot over the noise, or for `mono` how clear the carrier is of it. `null` where the channel was not listened to. |
+| `level` | number or null | The tune level from 1 to 5 of a channel a scan would list. |
+| `mono` | boolean | Judged as a station without a stereo pilot. |
+| `offset` | number or null | How far the carrier lies from the channel's centre, in Hz. |
+| `held` | string or null | The name of another station of the list that holds this frequency. |
+| `own` | boolean | The frequency of the station being tuned. |
+| `best` | boolean | The channel `best` names. |
+
+`best` is the nearest channel to `frequency` that a scan would list and no other station of the list holds; of two equally near, the better received. `null` when there is none. `gain` is the tuner gain the look was made with, in dB.
+
+**Errors:** 400 `{ "error": "Not a frequency of the band" }`; 409 when the dongle was taken for something else before the look was done; 500 `{ "error": "<message>" }` when the channels could not be read.
+
+**Side effects:** a station the plugin is playing is stopped. The station list is not changed.
+
+### `POST /api/tune/listen`
+
+Plays an FM frequency through Volumio's queue, as an item at its end. A second request plays the next frequency as the same item.
+
+**Request:** `{ "frequency": "96.6" }`.
+
+**Response:** 200 `{ "success": true, "frequency": "96.6" }`, when the player has been told to play. Reception follows under `signal` of `GET /api/status`, and `tune` there names the frequency.
+
+**Errors:** 400 `{ "error": "Not a frequency of the band" }`; 500 `{ "error": "<message>" }`.
+
+**Side effects:** whatever is playing is stopped. The play is not counted as a play of a station, and no station is added to the list.
+
+### `POST /api/tune/end`
+
+Ends the listening: what `listen` played is stopped, its queue item is removed, and the player is put back on the item it was on before the first `listen`, playing it again if it was playing. What the user has started meanwhile is left alone.
+
+**Request:** no body.
+
+**Response:** 200 `{ "success": true, "ended": true }`; `ended` is `false` when there was nothing to end.
+
+**Errors:** 500 `{ "error": "<message>" }`.
+
+**Side effects:** as described.
+
+### `POST /api/tune/keep`
+
+Gives the station at one frequency another frequency.
+
+**Request:**
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `from` | string or number | yes | The station's frequency in the list, in MHz. |
+| `to` | string or number | yes | The frequency it is to have. |
+| `keep` | string | no | Where another station of the list holds `to`: `this` keeps the station being tuned and removes the other from the list; `other` keeps the other and moves the station being tuned to the recycle bin. |
+
+**Response:** 200.
+
+```json
+{ "success": true, "station": { "frequency": "96.6", "name": "FM 96.6", "customName": "Example FM" }, "removed": null }
+```
+
+`station` is the station that now holds the frequency, as in `GET /api/stations`. `removed` is the frequency of an entry that left the list, or `null`; with `keep` set to `other` the answer also carries `"deleted": true` and `removed` is `from`.
+
+**Errors:** 400 `{ "error": "Not a frequency of the band" }`; 404 `{ "error": "No station at <from> MHz" }`; 409 `{ "conflict": { "frequency": "96.9", "name": "Example FM" } }` when another station holds `to` and `keep` is not given, with nothing changed; 500 `{ "error": "<message>" }`.
+
+**Side effects:** the station list is saved. The station keeps its name, favourite and hidden marks, notes and play count; a name that was only its frequency follows the new one. Its logos are kept under the new frequency. Items of Volumio's queue that are this station are given the new frequency. Where `POST /api/tune/survey` read the new frequency in the last ten minutes, `quality`, `level` and `mono` are set from that reading.
 
 ## CSV import and export
 

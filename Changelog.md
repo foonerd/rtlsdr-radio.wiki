@@ -2,6 +2,23 @@
 
 What changed in each version of the plugin, newest first. Versions are published as pre-releases on GitHub (the *Preview* update channel) before they reach the Volumio plugin store; see [Updating the Plugin](Updating-the-Plugin).
 
+### v1.4.8
+- **A tune dialog for FM stations in the Station Manager.** A press on a station's
+  frequency opens it. Step a channel up or down, or type a frequency, and it plays at
+  once with its reception shown. **Find best** looks at the station's channel and five
+  either side and lists what a scan would say of each, with the nearest station that no
+  other entry of the list holds marked. **Keep** gives the station the frequency: its name, logo,
+  favourite mark and play count stay, and its items in Volumio's queue follow. Where
+  another station holds that frequency the dialog asks which of the two stays. Cancel
+  changes nothing, and the player goes back to what it was on. See
+  [Station Manager](Station-Manager#tuning-an-fm-station)
+- The frequency of an FM station is no longer a number field that changed the list as
+  soon as it was left. A change of frequency made in the dialog takes the station's
+  logo with it, which a change in the field did not
+- Station Manager API: `/api/tune/survey`, `/api/tune/listen`, `/api/tune/end` and
+  `/api/tune/keep`; the status tells the band, the frequency being tried and the
+  reception in dB. See [Station Manager API](Station-Manager-API#tuning-an-fm-station)
+
 ### v1.4.7
 - **FM de-emphasis can be chosen apart from the region**: *FM Radio Region > FM
   De-emphasis* offers the region's own, 50 µs, 75 µs or off, in every region. For a
