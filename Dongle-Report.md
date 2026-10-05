@@ -11,7 +11,7 @@ Open the [Station Manager](Station-Manager), go to **Maintenance**, and find **D
 
 1. Leave *Include short recordings* selected unless the file has to be small. With recordings it is about 40 MB before it is packed, without them a few kilobytes.
 2. Press **Make Report** and confirm. A station that is playing is stopped.
-3. The page names each step as it goes. On a Raspberry Pi 4 or 5 it takes a little over a minute; a slow board needs several.
+3. The page names each step as it goes. On a Raspberry Pi 5 it takes a little over a minute; slower boards need longer.
 4. When it is done, the page says what it found. **Download Report** gives the ZIP file; **Show Summary** shows the summary on the page.
 
 **Cancel** stops a report that is being made. Starting a station while a report is being made also ends it: the station takes the dongle. A scan or an antenna tool that is running is not interrupted; the report is refused until it has finished.
