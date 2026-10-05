@@ -56,6 +56,6 @@ Each dongle on the [Dongles](Dongles) page went through the same steps, on the s
 
 ## What has not been tested
 
-- Dongles with tuners other than R820T and R828D (E4000, FC0012, FC0013).
+- Dongles with an E4000 tuner beyond playing FM and DAB stations: they have not been measured. Dongles with FC0012 and FC0013 tuners have not been tried at all.
 - Boards other than the Raspberry Pi 5 for reception figures and timings. The binaries for the other targets are built and checked to start; slower boards take longer to scan and to start a station.
 - FM bands and rasters other than Europe's, beyond the scan's arithmetic.

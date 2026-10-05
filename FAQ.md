@@ -2,7 +2,7 @@
 
 ### Which dongle should I buy?
 
-Any RTL-SDR dongle with an R820T, R820T2 or R828D tuner works. A purpose-made receiver (RTL-SDR Blog V3 or V4, Nooelec NESDR SMArt) is the trouble-free choice; a cheap generic stick works too. See [Dongles](Dongles) for the ones measured with the plugin.
+Any RTL-SDR dongle with an R820T, R820T2 or R828D tuner works, and so do those with an E4000 tuner. A purpose-made receiver (RTL-SDR Blog V3 or V4, Nooelec NESDR SMArt) is the trouble-free choice; a cheap generic stick works too. See [Dongles](Dongles) for the ones measured with the plugin.
 
 ### Do cheap dongles need a PPM correction?
 

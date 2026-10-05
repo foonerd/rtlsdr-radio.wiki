@@ -98,7 +98,7 @@ The dongle feeds the plugin's receiver programs. Sound goes to Volumio's audio o
 ## Requirements at a glance
 
 - Volumio 4 (Bookworm) on a Raspberry Pi (any model the Volumio Pi image runs on) or an x86-64 computer.
-- An RTL-SDR USB dongle with an RTL2832U chip. Dongles with R820T, R820T2 and R828D tuners are measured and known to work; see [Dongles](Dongles).
+- An RTL-SDR USB dongle with an RTL2832U chip. Dongles with R820T, R820T2 and R828D tuners are measured and known to work, and dongles with an E4000 tuner play FM and DAB; see [Dongles](Dongles).
 - An antenna for the FM band (76 to 108 MHz depending on the region) and/or DAB Band III (174 to 240 MHz).
 
 ## Licence and credits

@@ -9,7 +9,7 @@ Any dongle with an **R820T, R820T2 or R828D tuner** will do. The difference betw
 - **Purpose-made receivers** (RTL-SDR Blog V3 and V4, Nooelec NESDR SMArt and similar) have a temperature-compensated crystal that is within 1 or 2 ppm, a metal case and an SMA antenna connector. They are the trouble-free choice.
 - **Cheap generic sticks** work for FM and DAB. Their crystals are typically 15 to 60 ppm off; the plugin measures and follows that by itself (see [Gain, Frequency and Loudness](Gain-Frequency-and-Loudness#frequency-correction-ppm)). They usually have a small MCX antenna socket and come with an antenna too short for the FM band.
 - A dongle with a **bias tee** (the RTL-SDR Blog models, Nooelec SMArTee) can power an active antenna through the cable.
-- Dongles made for L-band and satellite work (the "XTR" models with an E4000 tuner) are a poor match for DAB Band III.
+- Dongles with an **E4000 tuner** (the Nooelec "XTR" models, made for an extended tuning range) play FM and DAB too.
 
 ## Dongles measured with the plugin
 
@@ -29,7 +29,7 @@ On DAB the dongles did not differ: the ensembles measured were received alike by
 
 All of them were used with the PPM correction at 0.
 
-Other tuners that RTL-SDR dongles are built with (E4000, FC0012, FC0013) are driven by the same library and the plugin takes whatever gain steps a tuner offers, but they have not been measured with it.
+Two dongles with an E4000 tuner, the Nooelec NESDR SMArt XTR and the NESDR XTR+, have played FM and DAB stations with the plugin without a fault. They have not been measured side by side with the others yet. The other tuners RTL-SDR dongles are built with (FC0012, FC0013) are driven by the same library, and the plugin takes whatever gain steps a tuner offers, but they have not been tried.
 
 ## How the plugin tells dongles apart
 

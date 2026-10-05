@@ -6,9 +6,15 @@ What changed in each version of the plugin, newest first. Versions are published
 - **FM Level and DAB Level.** Two new settings, each from 0 dB (the default, as before)
   down to -12 dB, for a player on which the radio is louder than the other sources.
   They apply from the next station played
+- FM: the level is now applied after the sound has been brought down to the output
+  rate. Before, what the receiver delivers above the audio band (the stereo pilot and
+  subcarriers, the noise of a weak station) counted against full scale and could be
+  cut off there
 - When a station ends, the log says whether its sound stayed below full scale or how
   many samples were cut off there ("Sound of FM 100.0 MHz, level 0 dB: stayed below
   full scale"). It is what to look at when loud passages sound distorted
+- The requirements name dongles with an E4000 tuner too: two Nooelec models have
+  played FM and DAB with the plugin
 
 ### v1.4.0
 - The version submitted to the Volumio plugin store. It carries everything since
