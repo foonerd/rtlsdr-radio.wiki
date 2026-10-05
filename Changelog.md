@@ -2,6 +2,12 @@
 
 What changed in each version of the plugin, newest first. Versions are published as pre-releases on GitHub (the *Preview* update channel) before they reach the Volumio plugin store; see [Updating the Plugin](Updating-the-Plugin).
 
+### v1.4.4
+- FM scan with an E4000 dongle at the most sensitive setting (+3 dB): the second look at
+  a channel that may be the tuner's mirror is now judged as the first one is, by the
+  pilot and by its weakest moment. With the pilot alone, the empty place of a mirror
+  passed now and then on a chance reading of noise
+
 ### v1.4.3
 - **FM scan with an E4000 dongle (the Nooelec "XTR" models): the tuner's mirror of a
   strong station is no longer listed as a station.** Such a tuner delivers every
