@@ -14,9 +14,11 @@ Open the [Station Manager](Station-Manager), go to **Maintenance**, and find **D
 3. The page names each step as it goes. On a Raspberry Pi 5 it takes a little over a minute; slower boards need longer.
 4. When it is done, the page says what it found. **Download Report** gives the ZIP file; **Show Summary** shows the summary on the page.
 
+![The Dongle Report section after a report: what was found, the summary, and the download](images/maintenance-dongle-report.png)
+
 **Cancel** stops a report that is being made. Starting a station while a report is being made also ends it: the station takes the dongle. A scan or an antenna tool that is running is not interrupted; the report is refused until it has finished.
 
-The last report is kept on the player, in `/data/rtlsdr_radio_report`, until the next one is made or the plugin is uninstalled.
+The last report can be downloaded until the next one is made or the player's software is restarted. Its files lie in `/data/rtlsdr_radio_report` on the player and are removed when the next report is made or the plugin is uninstalled.
 
 ## What it does
 
