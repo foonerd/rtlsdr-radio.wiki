@@ -25,7 +25,7 @@ The following were measured one after another on one player with one antenna, wi
 | Generic blue stick | R820T | 51 ppm | 28 | |
 | Generic black stick | R820T | 51 ppm | 28 | |
 | Nooelec NESDR SMArt XTR v5 | E4000 | under 1 ppm | 28 | 14 gain steps, the top ones 5 and 8 dB apart. Repeats every station about 24 dB weaker at a mirror place (see below) |
-| Nooelec NESDR XTR+ | E4000 | under 1 ppm | 28 | As the SMArt XTR, the mirror copy about 22 dB down (see below). Names itself as a generic "RTL2838UHIDIR" |
+| Nooelec NESDR XTR+ | E4000 | under 1 ppm | 27 or 28 | As the SMArt XTR, the mirror copy about 22 dB down (see below). Names itself as a generic "RTL2838UHIDIR" |
 
 On DAB the dongles did not differ much: the ensembles measured were received alike by the seven R820T and R828D dongles and at least as well by the two E4000 ones, and DAB stations played on each.
 
