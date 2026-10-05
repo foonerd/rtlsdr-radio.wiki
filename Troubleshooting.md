@@ -75,6 +75,10 @@ The scan lists what it can recognise as a station, which is less than what is pl
 
 It should. Until then every region was received with the 75 µs de-emphasis of the Americas; Europe, Asia and Australia broadcast for 50 µs and now get it, which is up to 3 dB more treble above 5 kHz. If you prefer it softer, use your player's tone control or equaliser.
 
+### FM sounds a little dull, or a little sharp
+
+The de-emphasis may not match your country's broadcasts. Each FM region comes with one, 50 or 75 µs, and some countries differ from their region: South Korea has the band of East Asia and broadcasts with 75 µs. Received with 75 µs, a 50 µs broadcast sounds dull; the other way round it sounds sharp. Set *FM Radio Region > FM De-emphasis* to the one that sounds right; the change applies from the next station played.
+
 ### The FM scan lists stations slightly off frequency, or on the wrong raster
 
 Set the FM region. Where stations sit on odd tenths with 200 kHz spacing (88.1, 88.3 ...), also set **FM Scan Offset** to 100 kHz.

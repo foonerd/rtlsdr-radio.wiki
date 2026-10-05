@@ -8,7 +8,7 @@ Open the plugin's settings (**Plugins > Installed Plugins > FM/DAB Radio > Setti
 
 ## 2. Set your FM region (outside Europe)
 
-The plugin comes set for Europe: 87.5 to 108 MHz in steps of 100 kHz. Elsewhere, open **FM Radio Region**, switch on *Show FM Region Configuration*, and choose your region. It sets the band, the channel raster and the de-emphasis. If your country's stations sit on odd tenths with 200 kHz spacing (88.1, 88.3, 88.5 ...), also set **FM Scan Offset** to 100 kHz. See [Scanning](Scanning#fm-regions).
+The plugin comes set for Europe: 87.5 to 108 MHz in steps of 100 kHz. Elsewhere, open **FM Radio Region**, switch on *Show FM Region Configuration*, and choose your region. It sets the band, the channel raster and the de-emphasis; where your country's de-emphasis differs from its region's (South Korea: 75 µs), choose it under **FM De-emphasis**. If your country's stations sit on odd tenths with 200 kHz spacing (88.1, 88.3, 88.5 ...), also set **FM Scan Offset** to 100 kHz. See [Scanning](Scanning#fm-regions).
 
 DAB needs no region.
 

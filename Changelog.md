@@ -2,6 +2,19 @@
 
 What changed in each version of the plugin, newest first. Versions are published as pre-releases on GitHub (the *Preview* update channel) before they reach the Volumio plugin store; see [Updating the Plugin](Updating-the-Plugin).
 
+### v1.4.7
+- **FM de-emphasis can be chosen apart from the region**: *FM Radio Region > FM
+  De-emphasis* offers the region's own, 50 µs, 75 µs or off, in every region. For a
+  country whose stations do not match its region: South Korea has the band and raster
+  of East Asia and broadcasts with 75 µs. The Custom region's own is 50 µs; a Custom
+  region set up in an earlier version keeps what its switch said. See
+  [Scanning](Scanning#fm-regions)
+- **A station that sends no stereo pilot is marked MONO** on the player, between "FM"
+  and the reception dots. The mark follows what is received: it appears when a station
+  drops its pilot and goes when the pilot is back
+- The FM list in the browse view counted one station too many, and the Hidden list said
+  1 when it was empty. Both count their stations now
+
 ### v1.4.6
 - **FM stations without a stereo pilot (mono stations) are found by the scan**, and
   shown with a reception level when played. They are recognised by their carrier: it
