@@ -44,7 +44,7 @@ Each dongle on the [Dongles](Dongles) page went through the same steps, one afte
 | --- | --- |
 | Loudness of FM and DAB | The plugin's two playback chains run into files in place of the audio output, for the same stations on FM and DAB, and measured as integrated loudness (EBU R 128) and peak level |
 | DAB frequency range (35 kHz) | A recording of an ensemble shifted in frequency in steps from -36 to +36 kHz, clean and with noise added, and decoded by the plugin's decoder built for ARM and for x86-64; then confirmed live with dongles 14 and 51 ppm off |
-| Scan times | FM about half a minute, DAB about three minutes, on the test player |
+| Scan times | FM about a minute (the survey of the band 40 seconds fast, 50 detailed; 25 seconds more with an E4000 tuner), DAB about three minutes, on the test player |
 | Start times | DAB about six seconds from request to sound, on the test player |
 
 ## Development and automated tests

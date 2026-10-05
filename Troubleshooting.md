@@ -55,7 +55,7 @@ The player's own electronics radiate into the dongle and the antenna. Put the do
 - Is the right FM region set? Outside Europe the band or raster differs; see [Scanning](Scanning#fm-regions).
 - Try a more sensitive *FM Scan Sensitivity*.
 - Test one strong local station directly with *Diagnostics > Test FM Station*. If that plays, the dongle and audio are fine and the question is reception.
-- The scan finds stereo stations by their pilot tone. A mono station is not found; add it by hand ([CSV import](CSV-Import-and-Export), *Extend*).
+- A station that sends no stereo pilot (mono) is found by its carrier, when it is received fairly well and is not silent at the moment of the scan. If one is missing, scan again, or add it by hand ([CSV import](CSV-Import-and-Export), *Extend*).
 
 **DAB**
 
@@ -63,9 +63,23 @@ The player's own electronics radiate into the dongle and the antenna. Put the do
 - Use the [Antenna Positioning Tools](Antenna-Positioning-Tools): the spectrum scan shows whether anything arrives in Band III, the channel validation whether an ensemble can be decoded.
 - DAB is vertically polarised in most countries: stand the antenna upright, near a window, away from electronics.
 
+### The FM scan misses a weak station I can receive
+
+Choose **Detailed** for the scan (*FM Radio Settings > FM Scan*, or in the Station Manager's Rescan dialog). A fast scan listens where the band shows a signal; a weak station does not show there and is found only when it is listened to. Once a station is in the list, every later scan listens to it, fast or detailed, and keeps it on a little less than a new station must show.
+
+### A station is in the list and plays as noise
+
+The scan lists what it can recognise as a station, which is less than what is pleasant to hear: a station at one or two dots of five has a pilot or a carrier the scan can find and a sound that is mostly hiss. A higher *FM Scan Sensitivity* setting (Moderate, Conservative) lists only the stations received well. A weak station right beside a strong one may improve at the 171 kHz *FM Sample Rate*; see [Gain, Frequency and Loudness](Gain-Frequency-and-Loudness#fm-receiver-options).
+
+### FM sounds brighter since version 1.4.6
+
+It should. Until then every region was received with the 75 µs de-emphasis of the Americas; Europe, Asia and Australia broadcast for 50 µs and now get it, which is up to 3 dB more treble above 5 kHz. If you prefer it softer, use your player's tone control or equaliser.
+
 ### The FM scan lists stations slightly off frequency, or on the wrong raster
 
 Set the FM region. Where stations sit on odd tenths with 200 kHz spacing (88.1, 88.3 ...), also set **FM Scan Offset** to 100 kHz.
+
+A dongle that tunes a few kilohertz off (most low-cost ones) needs nothing set: a scan finds the error and the plugin corrects it; see [Gain, Frequency and Loudness](Gain-Frequency-and-Loudness#fm-tuning-correction).
 
 ### The FM scan lists a station that is not there
 

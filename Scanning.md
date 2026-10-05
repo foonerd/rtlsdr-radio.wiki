@@ -4,36 +4,55 @@ A scan fills the station list. FM and DAB are scanned separately, from the plugi
 
 ## FM scan
 
-A scan measures every channel of the FM band and keeps the ones that are stations.
+A scan listens to the channels of the FM band and keeps the ones that are stations.
+
+**Fast or detailed**
+
+*Settings > FM Radio Settings > FM Scan*, or the choice in the Station Manager's Rescan dialog (the one chosen there becomes the setting):
+
+| Scan | Listens to | Finds | Survey of the band on a Raspberry Pi 5 |
+| --- | --- | --- | --- |
+| Fast (default) | the channels that stand out from their neighbours in power, the channels beside a faint station, and every station already in your list | all stations that are received well | about 40 seconds |
+| Detailed | every channel, except those right beside a far stronger station | also weak stations that do not stand out from the noise | about 50 seconds |
+
+A weak station does not show in the power of its channel, only in its pilot once it is listened to. That is why a fast scan can miss one, and why a station at one dot of five is found, not enjoyed. A dongle with an E4000 tuner needs about 25 seconds more for either kind (see [Dongles](Dongles#the-e4000s-mirror)); slower boards need longer.
 
 **How a station is recognised**
 
 - The band is taken in slices of 2 MHz, each at its own gain: the highest at which the signal is not cut off and the tuner is not overloaded (see [Gain, Frequency and Loudness](Gain-Frequency-and-Loudness)).
-- A channel counts as a station when
-  - it holds more power than the channels next to it,
+- A channel that is listened to counts as a station when
   - its carrier lies on the channel,
   - the 19 kHz pilot that every stereo station sends stands clear of the noise for the whole time it is listened to,
   - the pilot is still there when the gain is lowered, and
   - where the channel looks like the tuner's mirror of a stronger station, the pilot is still there with the tuner set elsewhere.
-- The check with the gain lowered tells stations from the signals a tuner manufactures when a very strong station nearby overloads it. Such signals look like stations, pilot included, but go when the gain is lowered; a station does not.
-- The last check is for tuners that deliver every station a second time, weaker, as far on the other side of the frequency they are set to (the E4000; see [Dongles](Dongles#the-e4000s-mirror)). A channel that is largely such a copy of a stronger one is listened to once more with the tuner set half a megahertz beside it: a station is still there, by the same measure as before (the pilot, and its weakest moment); a copy has moved away with the tuning. A station that had a copy lying on it is kept, with the reception level it shows by itself. With other tuners the check finds nothing to look at and costs no time.
-- Each station found is given a reception level from 1 to 5, the same measure the player shows while a station plays.
+- **Stations without a pilot (mono).** A channel with no pilot is a station when its carrier stands clear of the noise, as far as the pilot of a fairly well received stereo station does, and a programme moves it. A carrier that nothing moves is not a station (electronics nearby produce such carriers), and neither is a mono station that is silent at the moment it is listened to: the two cannot be told apart. A mono station has to be received fairly well to be found.
+- **Beside a strong station.** What a strong station spills 200 kHz from its carrier carries its pilot too. A faint pilot beside a far stronger station is therefore read a second time with the channel taken in more narrowly: a weak station of its own reads better that way, spill reads worse and is not listed.
+- **Channels next to each other.** A station can be heard on the channel next to its own. Of neighbouring channels that all pass, the one that shows the station best is listed. Two weak stations 100 kHz apart are both listed: each has a peak of power at its own carrier, which a channel that only hears its neighbour has not.
+- **Signals made in the tuner.** A very strong station can overload the tuner, which then manufactures signals that look like stations, pilot included. They go when the gain is lowered; a station does not. Beside a very strong station the check is stricter: a faint pilot there must hold its strength with the gain lowered.
+- **A tuner's mirror.** Some tuners deliver every station a second time, weaker, as far on the other side of the frequency they are set to (the E4000; see [Dongles](Dongles#the-e4000s-mirror)). A channel that is largely such a copy of a stronger one is listened to once more with the tuner set half a megahertz beside it: a station is still there, a copy has moved away with the tuning. A station that had a copy lying on it is kept, with the reception level it shows by itself. With other tuners the check finds nothing to look at and costs no time.
+- Each station found is given a reception level from 1 to 5, the same measure the player shows while a station plays. For a mono station it is read from the carrier.
 
 ```mermaid
 flowchart TD
-    channel["A channel of the FM band"] --> power{"More power than<br/>the channels beside it?"}
-    power -- "no" --> none["Not a station"]
-    power -- "yes" --> carrier{"Carrier on<br/>the channel?"}
+    channel["A channel of the FM band"] --> listen{"Listened to?<br/>(fast: stands out, or in your list;<br/>detailed: every channel)"}
+    listen -- "no" --> none["Not a station"]
+    listen -- "yes" --> carrier{"Carrier on<br/>the channel?"}
     carrier -- "no" --> none
     carrier -- "yes" --> pilot{"Stereo pilot above the noise<br/>by the sensitivity setting?"}
-    pilot -- "no" --> none
-    pilot -- "yes" --> again{"Pilot still there<br/>at a lower gain?"}
+    pilot -- "no" --> mono{"Carrier clear of the noise<br/>and moved by a programme?"}
+    mono -- "no" --> none
+    mono -- "yes" --> again
+    pilot -- "yes" --> spill{"Faint, beside a far stronger station,<br/>and worse when taken in narrowly?"}
+    spill -- "yes" --> spilt["Spill of the strong station:<br/>not listed"]
+    spill -- "no" --> again{"Still there<br/>at a lower gain?"}
     again -- "no" --> ghost["Made in the tuner by a<br/>strong station nearby: not listed"]
     again -- "yes" --> mirror{"Largely the mirror of a<br/>stronger station?"}
-    mirror -- "no" --> station["A station: listed<br/>with its reception level"]
-    mirror -- "yes" --> moved{"Pilot still there with<br/>the tuner set elsewhere?"}
+    mirror -- "no" --> best{"Shows the station better than<br/>the channels next to it,<br/>or has a carrier of its own?"}
+    mirror -- "yes" --> moved{"Still there with<br/>the tuner set elsewhere?"}
     moved -- "no" --> copy["The tuner's mirror of<br/>another station: not listed"]
-    moved -- "yes" --> station
+    moved -- "yes" --> best
+    best -- "no" --> beside["Hears the station on the<br/>next channel: not listed"]
+    best -- "yes" --> station["A station: listed<br/>with its reception level"]
     station --> rds{"Strong enough<br/>for RDS?"}
     rds -- "yes" --> code["Listened to for its RDS code,<br/>which finds its name and logo"]
     rds -- "no" --> later["Name and logo follow<br/>when the station is played"]
@@ -45,11 +64,17 @@ Stations received well enough for RDS (the pilot about 36 dB above the noise) ar
 
 **How long it takes**
 
-About half a minute on a Raspberry Pi 4 or 5, and a few seconds more for each station strong enough for RDS; longer on the slowest boards. What was measured is written to the player's log, slice by slice.
+About a minute on a Raspberry Pi 4 or 5 the first time: the survey of the band (see the table above) and a few seconds for each station strong enough for RDS. Later scans are shorter, because stations whose RDS code is kept are not listened to again. Slower boards need longer. What was measured is written to the player's log, slice by slice.
+
+**The dongle's tuning**
+
+A scan also tells how far the dongle tunes off frequency, from the carriers of the stations it receives well, and the plugin corrects for it from then on (see [Gain, Frequency and Loudness](Gain-Frequency-and-Loudness#fm-tuning-correction)). The stations are found either way: an error of 5 kHz is within the channel.
 
 **What is not found**
 
-A station that sends no stereo pilot (a mono station) is not found by the scan. It can be added by hand in the Station Manager.
+- A mono station that is silent while the scan listens to it, or one received too weakly for its carrier to stand clear of the noise. Scan again, or add it by hand in the Station Manager.
+- A weak station on the channel right beside a far stronger one.
+- With a fast scan: a weak station that does not stand out, and the weaker of two stations 100 kHz apart when the stronger one is received well. A detailed scan finds them.
 
 ### FM Scan Sensitivity
 
@@ -61,11 +86,14 @@ A station that sends no stereo pilot (a mono station) is not found by the scan. 
 | Moderate | +10 dB | strong stations |
 | Balanced (recommended) | +8 dB | stations with good reception |
 | Sensitive | +5 dB | all reasonable stations |
-| Very Sensitive | +3 dB | faint stations too; some of them come and go between scans |
+| Very Sensitive | +3 dB | faint stations too; some of them come and go between scans, and an entry or two of a scan may be no station at all |
+
+The setting is about the pilot. A station without one is judged by its carrier, the same at every setting.
 
 ### What a rescan does to your list
 
 - Stations you named, marked as favourite, hid, deleted, added by hand or played stay as they are, whether the scan finds them or not.
+- A station already in the list is found again on a little less than a new station must show (a pilot up to 3 dB weaker; a mono station also while it is silent). Reception moves by a few decibels from day to day, and a station at the edge would otherwise come and go from scan to scan.
 - A station an earlier scan listed, that this scan looked for and did not find, and that you never touched, is removed. The scan says how many.
 - New stations are added.
 
@@ -86,7 +114,7 @@ A station that sends no stereo pilot (a mono station) is not found by the scan. 
 
 **FM Scan Offset** shifts the raster. With 200 kHz spacing the scan looks at 88.0, 88.2, 88.4 ... by default; where stations sit at 88.1, 88.3, 88.5 ... set the offset to 100 kHz. It applies in every region.
 
-Every region applies de-emphasis on reception; in the Custom region it is a switch. The receiver's de-emphasis filter has one time constant, 75 µs. On broadcasts made with 50 µs pre-emphasis the result is a slightly softer treble (about 3 dB at 10 kHz) than the broadcast intends.
+Every region applies the de-emphasis that matches its broadcasts, 50 or 75 µs; in the Custom region it is a switch, at 50 µs. The East Asia region has 50 µs; South Korea broadcasts with 75 µs, for which the Americas region has the right de-emphasis and raster. In the OIRT band stereo is sent without the 19 kHz pilot, and stations there are judged by their carrier, as mono stations are.
 
 ## DAB scan
 

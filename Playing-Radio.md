@@ -45,7 +45,7 @@ flowchart TD
 - **Title**: the station's name, or the name you gave it.
 - **Artist / album line**: for FM the frequency, for DAB the ensemble, and while a station sends text, what it says; where the text names a song, its artist and title.
 - **Picture**: on DAB, the newest picture the station itself sends with its programme (slideshow), as it arrives; otherwise the cover of the song being played when one is found; otherwise the station's logo; otherwise the FM or DAB icon. See [Artwork and Metadata](Artwork-and-Metadata) and [Station Logos](Station-Logos).
-- **Reception**: five dots beside "FM" or "DAB". For FM they come from how far the stereo pilot stands above the noise; for DAB from the decoder's own measure of the signal.
+- **Reception**: five dots beside "FM" or "DAB". For FM they come from how far the stereo pilot stands above the noise, or, for a station the scan listed as sending no pilot (mono), from how clear its carrier is of the noise; for DAB from the decoder's own measure of the signal.
 
 ## Play, pause and stop
 

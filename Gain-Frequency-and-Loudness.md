@@ -23,7 +23,7 @@ So for FM the tuner is checked as well. The part of the band in view is compared
 
 Some tuners (the E4000) leave noise of their own around the exact frequency they are set to. It does not change with the gain and is not a signal; 25 kHz either side of that point is left out of the comparison.
 
-The FM scan adds a second defence: every candidate station is looked at once more at a lower gain, for as long as the first time. A real station keeps its pilot; a signal made in the tuner loses it (it falls by more than 10 dB, or is not there at all) and is not listed.
+The FM scan adds a second defence: every candidate station is looked at once more at a lower gain, for as long as the first time. A real station keeps its pilot; a signal made in the tuner loses it (it falls by more than 10 dB to less than a plain pilot, or is not there at all) and is not listed. Beside a very strong station, where the tuner is driven hard and makes many such signals, a faint pilot must hold within 3 dB.
 
 ### Setting the gain by hand
 
@@ -52,7 +52,16 @@ flowchart TD
 
 Errors up to 35 kHz either way (about 140 ppm in Band III) are handled this way. **Leave *PPM Correction* at 0.** A value is needed only for a dongle that is further off than that.
 
-FM reception does not use the setting: an FM station is wide enough that such an error does not matter.
+### FM tuning correction
+
+FM does not use the *PPM Correction* setting, and needs none: the plugin finds the dongle's error itself.
+
+- A dongle that is off tunes every station off its channel by the same share: 1.4 kHz at 14 ppm, 5 kHz at 51 ppm. An FM station is wide enough to be received all the same, a little off centre.
+- An FM scan tells the error from the carriers of the stations it receives well. It takes the middle one and those that agree with it, so that transmitters which are themselves off frequency, alone or a whole network of them, do not count against the dongle. It needs five such stations.
+- From an error of 5 ppm (0.5 kHz) the receiver, the gain measurement and later scans are corrected by it. The first scan with a new dongle runs uncorrected and finds its stations all the same.
+- The correction is kept for the dongle, by the name and serial number it gives itself. Another dongle is not corrected until a scan has seen it. Dongles that give the same name and serial number (generic sticks all say "00000001") share one correction until the next scan.
+- A low-cost crystal moves by several ppm as the dongle warms up (one measured here: 58 ppm just plugged in, 51 after a few minutes of use). A later scan changes the correction when it finds it off by 3 ppm or more.
+- The log names what a scan found ("the dongle tunes 51 parts per million high") and what was set. A [Dongle Report](Dongle-Report) measures the dongle without the correction and says the same.
 
 ## Loudness
 
@@ -73,6 +82,6 @@ A new level applies from the next station played.
 
 | Setting | What it does |
 | --- | --- |
-| FM Sample Rate | 171 kHz is best for RDS. 200, 240 and 300 kHz give a little more audio bandwidth; RDS becomes less reliable. |
+| FM Sample Rate | 171 kHz is best for RDS. 200, 240 and 300 kHz give a little more audio bandwidth; RDS becomes less reliable. The rate is also how wide the receiver listens: half of it either side of the station. A weak station close to a strong one is received better at 171 kHz, which keeps more of the neighbour out (measured on one such station: its pilot 12 dB above the noise at 171 kHz, 5 dB at 240 kHz). |
 | FM Oversampling | Reduces distortion on strong signals at 171 kHz. It asks the dongle for sixteen times the receiver rate, which a dongle can deliver at 171 kHz only; at the higher rates the setting is ignored. |
-| FM De-emphasis | Applied in every region; a switch in the Custom region. The filter's time constant is 75 µs. |
+| FM De-emphasis | Broadcasts are sent with the treble raised and received with it lowered again by the same curve: 50 µs in Europe, Asia and Australia, 75 µs in the Americas. Each region applies its own; in the Custom region it is a switch, at 50 µs. It is applied to the sound after the receiver (within 0.1 dB of the curve up to 15 kHz), so RDS and the reception level work on the signal as broadcast. |

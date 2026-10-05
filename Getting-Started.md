@@ -16,7 +16,7 @@ DAB needs no region.
 
 In the plugin's settings:
 
-- **FM Radio Settings > Scan FM Stations** takes about half a minute on a Raspberry Pi 4 or 5.
+- **FM Radio Settings > Scan FM Stations** takes about a minute on a Raspberry Pi 4 or 5.
 - **DAB/DAB+ Radio > Scan DAB Stations** takes about three minutes.
 
 The same scans can be started from the [Station Manager](Station-Manager), which shows their progress. Nothing has to be set beforehand: the gain is measured, and the dongle's frequency error is found by the plugin itself.

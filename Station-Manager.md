@@ -45,12 +45,14 @@ Changes are marked and saved when you say so: with the disk button on the change
 
 Above the lists:
 
-- **Rescan FM / Rescan DAB** start a scan and show its progress. What a rescan keeps, adds and removes is described under [Scanning](Scanning).
+- **Rescan FM / Rescan DAB** start a scan and show its progress. What a rescan keeps, adds and removes is described under [Scanning](Scanning). Rescan FM first asks which kind of scan to run, fast or detailed; the kind last used is offered, and the one you choose becomes the *FM Scan* setting.
+
+![The Rescan FM dialog: a fast scan or a detailed scan, with what each does](images/station-manager-rescan.png)
 - **Clear All FM / Clear All DAB** move every station of the list to the Recycle Bin, after confirmation.
 
 ### Adding a station by hand
 
-A station the scan does not find (a mono FM station, a station too weak on the day of the scan) can be added through a [CSV import](CSV-Import-and-Export) with the *Extend* operation.
+A station the scan does not find (a mono FM station that was silent during the scan, a station too weak on the day) can be added through a [CSV import](CSV-Import-and-Export) with the *Extend* operation.
 
 The DAB list works the same way:
 

@@ -2,6 +2,38 @@
 
 What changed in each version of the plugin, newest first. Versions are published as pre-releases on GitHub (the *Preview* update channel) before they reach the Volumio plugin store; see [Updating the Plugin](Updating-the-Plugin).
 
+### v1.4.6
+- **FM stations without a stereo pilot (mono stations) are found by the scan**, and
+  shown with a reception level when played. They are recognised by their carrier: it
+  must stand clear of the noise and be moved by a programme. A mono station that is
+  silent at the moment of the scan is not found; one already in the list stays
+- **FM scan: Fast or Detailed**, chosen in *FM Radio Settings > FM Scan* or in the
+  Station Manager's Rescan dialog. A fast scan listens to the channels that stand out
+  from their neighbours and to the stations already in the list. A detailed scan
+  listens to every channel and also finds weak stations that do not stand out. On a
+  Raspberry Pi 5 the band is surveyed in about 40 seconds (fast) or 50 seconds
+  (detailed); it was 32. See [Scanning](Scanning)
+- **FM scan, what it lists.** A weak station is listed on its own channel, not on the
+  one next to it. Two weak stations 100 kHz apart are both listed. What a strong
+  station spills 200 kHz from its carrier is not listed, although it carries that
+  station's pilot. A station already in the list stays on a little less than a new one
+  must show, so stations at the edge of reception stop coming and going from scan to
+  scan. Beside a very strong station, signals made in the tuner are refused more
+  strictly
+- **FM: a dongle that tunes off frequency is corrected without a setting.** Low-cost
+  dongles tune every station 1 to 6 kHz off. A scan tells the error from the stations'
+  carriers, and the receiver, the gain measurement and later scans are corrected by it
+  for that dongle. See [Gain, Frequency and Loudness](Gain-Frequency-and-Loudness)
+- **FM de-emphasis is the region's**: 50 µs in Europe, Asia and Australia, 75 µs in the
+  Americas. Until now 75 µs was applied everywhere. In the 50 µs regions FM now has the
+  treble the broadcast intends, up to 3 dB more above 5 kHz
+- FM reception level while playing: it read 1 to 3 dB too low, and a station sending a
+  subsidiary carrier at 67 kHz (the Americas) read "poor" at any strength. Both corrected
+- Dongle Report: says how far the dongle tunes off, marks stations without a pilot, and
+  names the kind of scan it surveyed with
+- The texts that promised an FM scan in 10 to 30 seconds say about a minute, which is
+  what a scan with the naming of stations takes
+
 ### v1.4.5
 - **FM: a station near a very strong one is no longer played overdriven.** The gain for
   a station was measured on 1.2 MHz around it, while the receiver takes in up to 2.4 MHz

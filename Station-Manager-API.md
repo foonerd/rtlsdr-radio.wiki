@@ -114,6 +114,7 @@ Reports what the plugin is doing with the tuner, how many stations it has, the r
   "dbLoadedAt": "2026-01-15T08:00:12.345Z",
   "dbVersion": 2,
   "serverPort": 3456,
+  "fmScanDepth": "fast",
   "signal": { "type": "fm", "level": 4, "percent": 72, "frequency": 94.9 },
   "scan": null,
   "timestamp": "2026-01-15T09:30:00.000Z"
@@ -128,6 +129,7 @@ Reports what the plugin is doing with the tuner, how many stations it has, the r
 | `dbLoadedAt` | string or null | When the station list was last loaded from disk. |
 | `dbVersion` | number | Format version of the station list; `0` when the list carries none. |
 | `serverPort` | number | The port of this API. |
+| `fmScanDepth` | string | The kind of FM scan set: `fast` or `detailed`. |
 | `signal` | object or null | Reception of the station being played; `null` when none is played or no reading is there yet. See below. |
 | `scan` | object or null | `{ "type": "fm", "percent": 45 }` while an FM scan runs, `percent` from 0 to 100. `null` at all other times; a DAB scan reports no progress here. |
 | `timestamp` | string | When the answer was made. |
@@ -221,7 +223,8 @@ Fields of an FM station:
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `frequency` | string | Frequency in MHz with one decimal, or two where needed, for example `"94.9"` or `"94.95"`. Identifies the station. |
-| `quality` | number | Strength of the stereo pilot in dB at the last scan. |
+| `quality` | number | Strength of the stereo pilot in dB at the last scan; for a station without a pilot, how far a pilot would stand above its noise. |
+| `mono` | boolean | The last scan found the station without a stereo pilot. Absent on a station no scan has found since version 1.4.6. |
 | `level` | number | Tune level from 1 to 5 at the last scan. |
 | `pi` | string | The RDS PI code, four hexadecimal digits, once it has been read. |
 
@@ -345,7 +348,7 @@ When a scan completes, its results are merged into the station list and the list
 
 Starts a scan of the FM band of the region set in the plugin settings.
 
-**Request:** no body.
+**Request:** no body, or `{ "depth": "fast" }` or `{ "depth": "detailed" }` to choose the kind of scan. The kind chosen is kept as the *FM Scan* setting; anything else is ignored and the scan runs as set.
 
 **Response:** 200.
 
@@ -355,7 +358,7 @@ Starts a scan of the FM band of the region set in the plugin settings.
 
 **Errors:** 500 `{ "error": "Failed to start FM scan" }`.
 
-**Side effects:** takes the tuner as described above. Progress is reported under `scan` of `GET /api/status`. The scan is stopped if it has not finished within 180 seconds. Besides adding and updating stations, an FM scan removes a station it no longer finds when the scan covered its frequency and the station carries nothing of the user's, such as an own name, a favourite, hidden or recycle-bin mark, notes or plays.
+**Side effects:** takes the tuner as described above. Progress is reported under `scan` of `GET /api/status`. The survey of the band is stopped if it has not finished within ten minutes. Besides adding and updating stations, an FM scan removes a station it no longer finds when the scan covered its frequency and the station carries nothing of the user's, such as an own name, a favourite, hidden or recycle-bin mark, notes or plays.
 
 ### `POST /api/stations/scan-dab`
 

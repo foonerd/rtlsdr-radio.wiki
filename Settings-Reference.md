@@ -30,7 +30,7 @@ Backups are kept in `/data/rtlsdr_radio_backups/`. See [Backup and Restore](Back
 | FM Lower Frequency | Lower end of the band (Custom region only): 76.0, 87.0, 87.5 or 88.0 MHz | 87.5 MHz |
 | FM Upper Frequency | Upper end of the band (Custom region only): 74.0, 95.0 or 108.0 MHz | 108.0 MHz |
 | FM Channel Spacing | Scan raster (Custom region only): 30, 50, 100 or 200 kHz | 100 kHz |
-| FM De-emphasis | De-emphasis on reception (Custom region only; the named regions apply it) | off |
+| FM De-emphasis | De-emphasis at 50 µs (Custom region only; the named regions apply their own, 50 or 75 µs). Off, FM sounds harsh and overly bright | off |
 
 The regions are listed under [Scanning](Scanning#fm-regions).
 
@@ -40,7 +40,8 @@ The regions are listed under [Scanning](Scanning#fm-regions).
 | --- | --- | --- |
 | Automatic FM gain | The gain is measured for each station and set to the highest step that does not overload the receiver | on |
 | FM Gain | The gain used when automatic gain is off, 0 to 100 | 50 |
-| FM Scan Sensitivity | How far a station's stereo pilot must stand above the noise to be listed: +15, +10, +8, +5 or +3 dB | Balanced (+8 dB) |
+| FM Scan Sensitivity | How far a station's stereo pilot must stand above the noise to be listed: +15, +10, +8, +5 or +3 dB. A station without a pilot is judged by its carrier, the same at every setting | Balanced (+8 dB) |
+| FM Scan | *Fast*: listens to the channels that stand out and to the stations already in the list; finds all stations received well. *Detailed*: listens to every channel; also finds weak stations that do not stand out, and takes about 10 seconds longer on a Raspberry Pi 5, more on slower boards. The Station Manager's Rescan dialog offers the same choice and sets it | Fast |
 | FM Oversampling | Four times oversampling in the receiver, which reduces distortion on strong signals. Applied at the 171 kHz sample rate only. | off |
 | FM Sample Rate | The receiver's rate: 171 kHz (best for RDS), 200, 240 or 300 kHz (more audio bandwidth, less reliable RDS) | 171 kHz |
 | FM Level | How loud FM plays: 0 dB (full level, as DAB and most music) down to -12 dB. Applies from the next station played. | 0 dB |

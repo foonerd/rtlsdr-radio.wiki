@@ -27,9 +27,11 @@ The following were measured one after another on one player with one antenna, wi
 | Nooelec NESDR SMArt XTR v5 | E4000 | under 1 ppm | 28 | 14 gain steps; the two highest, named 5 and 8 dB, add 0.1 and 6.3 dB. Repeats every station about 24 dB weaker at a mirror place (see below) |
 | Nooelec NESDR XTR+ | E4000 | under 1 ppm | 28 | As the SMArt XTR, the mirror copy about 22 dB down (see below). Names itself as a generic "RTL2838UHIDIR" |
 
+Five of them were surveyed again on one evening with version 1.4.6, which listens to more channels and finds stations without a stereo pilot: the SMArt v5, the XTR+, the two blue sticks and the V4 listed 28 to 31 stations each at the Balanced sensitivity, the V4 as many as the others. The blue sticks' errors were found and corrected by the scan (13 to 16 and 51 to 58 ppm, moving as the sticks warmed).
+
 On DAB the dongles did not differ much: the ensembles measured were received alike by the seven R820T and R828D dongles and at least as well by the two E4000 ones, and DAB stations played on each.
 
-All of them were used with the PPM correction at 0.
+All of them were used with the PPM correction at 0. FM needs no setting either: see [FM tuning correction](Gain-Frequency-and-Loudness#fm-tuning-correction).
 
 ### The E4000's mirror
 

@@ -26,7 +26,7 @@ The last report is kept on the player, in `/data/rtlsdr_radio_report`, and stays
 | --- | --- | --- |
 | 1 | The dongle is asked what it is (its name, tuner and gain steps) and read from for eight seconds at 2.4 million samples a second, to see whether samples are lost | `fn-rtl_test` |
 | 2 | The gain measurement checks itself on a signal it makes up. This needs no dongle and tells whether the tool works on this player | `fn-rtl-gain -t` |
-| 3 | The FM band is surveyed exactly as an FM scan does it, with the region and raster of your settings. Your station list is not changed | `fn-rtl-gain -b` |
+| 3 | The FM band is surveyed as an FM scan does it, with the region, the raster and the kind of scan (fast or detailed) of your settings, but without the tuning correction: the dongle is measured as it is. Your station list is not changed | `fn-rtl-gain -b` |
 | 4 | The gain is measured for the six strongest stations found, one by one, as it is when a station is played | `fn-rtl-gain -f` |
 | 5 | Recordings, about a second each, of what the dongle delivers (see below) | `fn-rtl_sdr` |
 | 6 | The summary is written and everything is packed into one ZIP file | |
@@ -73,5 +73,7 @@ The ZIP file with recordings is too large for most forums, and the [community th
 | Stations | How many stations a scan lists at the Balanced (+8 dB), Sensitive (+5) and Very sensitive (+3) settings |
 | Made in the tuner | Channels that looked like stations and were refused because they went away with the overload |
 | Tuner's mirrors | Channels that looked like stations and were refused as the tuner's mirrored copy of a stronger station (see [Dongles](Dongles#the-e4000s-mirror)) |
-| Stations table | For each station: how far its stereo pilot stands above the noise (and in its weakest moment), how far its carrier is from the channel's centre, and its power |
+| Dongle's tuning | How far the dongle tunes off frequency, in parts per million, told from the carriers of the stations received well. Low-cost dongles show 10 to 60; the plugin corrects for it by itself (see [FM tuning correction](Gain-Frequency-and-Loudness#fm-tuning-correction)) |
+| Stations table | For each station: how far its stereo pilot stands above the noise (and in its weakest moment), how far its carrier is from the channel's centre, and its power. A station marked "no pilot (mono)" is read by its carrier instead |
+| Settings | The plugin's reception settings, among them the kind of FM scan the survey was made with and the tuning correction in use |
 | Problems | Anything that did not go as it should while the report was made |
