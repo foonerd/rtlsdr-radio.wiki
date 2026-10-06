@@ -16,10 +16,10 @@ RDS needs clearly better reception than listening does. A station that plays wit
 ## What the player shows
 
 - **Title**: the station's name.
-- **Text**: where the station's text names a song, its artist and title; otherwise the text as sent.
+- **Text**: where the station's text names a song, its artist and title; otherwise the text as sent, or, with [song recognition](#song-recognition) on, the artist and title recognised from the sound.
 - **Picture**, in this order:
   1. On DAB, the newest picture the station sends with its programme (slideshow), as it arrives.
-  2. The cover of the song, when the text names one and a cover is found.
+  2. The cover of the song, when the text names one and a cover is found, or when the song was recognised from the sound.
   3. The station's logo; see [Station Logos](Station-Logos).
   4. The FM or DAB icon.
 
@@ -85,6 +85,18 @@ A station's text changes every few seconds: the song, a slogan, the presenter, t
 | Artwork Timeout | Returns to the station's logo after 2 to 30 minutes without a new artist. A cover whose time is up leaves the screen with the next text that brings nothing to take its place. | Disabled; a few minutes for speech and long mixes |
 | Artwork Cool-off | The shortest time a picture stays before another may replace it: off, 1, 2, 3, 5 or 10 seconds. Changes that come within that time are skipped except the last. The text is never held back. | 2 seconds |
 | Artwork Debug Logging | Writes every lookup to the player's log | Off |
+
+## Song recognition
+
+Many stations send no text, or text that names the programme and not the song. With a key of your own from [AudD](https://audd.io), a service that identifies music from a short piece of audio, the plugin can tell what is playing from the sound itself: artist, title and cover, as the apps that listen to a song do.
+
+- **Setting it up:** *Song Recognition* on the plugin's settings page, or *Station Manager > Maintenance > Song Recognition*; both set the same token and the same choice. Without a token nothing is sent anywhere.
+- **When it asks:** by default only when the station's text names no song; set to *Always* it asks for every song. It asks fifteen seconds after a station starts, with twenty seconds of the sound on its way to the loudspeaker, and shows a song only once a second question thirty seconds later gives the same answer, so that a single odd answer (a remix named for the original, a mash-up) is not shown. The service also says where in the song the sound was, and nothing more is asked until that song is over. Where it recognises nothing (talk, advertisements, a song it does not know) it asks again after a minute and a half. A music station costs a question or two a song.
+- **What it shows:** the song's artist and title in place of the text, and its cover from Apple Music or Spotify, as the service names it. The cover stays until the song is over or another is recognised.
+- **What it costs, and where the sound goes:** each question counts against the plan of your AudD account, whose prices are on your AudD dashboard; and twenty seconds of the broadcast leave the player to AudD with each question. The token is kept in the plugin's settings and goes with a settings backup; the Station Manager shows only its last four characters.
+- **When it stops:** if the service refuses the token (wrong, or its plan used up), recognition stops and the Maintenance section says so; enter a token to go on. A request that fails for other reasons is tried again after five minutes.
+
+FM and DAB alike. The player's log says what was recognised ("Song recognised: Ariana Grande - One Last Time (1:43 into it)") and why a question was not asked.
 
 ### The block list
 

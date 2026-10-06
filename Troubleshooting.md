@@ -169,6 +169,13 @@ Stop the station and look in the log for the line beginning `Sound of FM`. If it
 - **Maintenance > Station Logos > Refresh Station Logos** asks again.
 - Choose a logo yourself: press the station's logo frame in the Station Manager. See [Station Logos](Station-Logos).
 
+### No song is recognised from the sound
+
+- Recognition is off without a token: *Station Manager > Maintenance > Song Recognition* says whether one is set, and whether the service refused it.
+- By default the plugin asks only when the station's text names no song; where it does, the text is used. Set *Ask* to *Always* to ask for every song.
+- A song is shown only after two answers thirty seconds apart agree, so the first minute of a station shows none. Talk, advertisements and jingles are recognised as nothing, rightly.
+- The player's log says what was asked and answered: lines beginning "Song recogn".
+
 ### No album artwork
 
 See [When no cover appears](Artwork-and-Metadata#when-no-cover-appears). Most often the station sends no usable text, or the confidence threshold is higher than the station's text reaches.

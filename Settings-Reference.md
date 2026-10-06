@@ -72,6 +72,16 @@ See [Gain, Frequency and Loudness](Gain-Frequency-and-Loudness) and [Scanning](S
 
 See [Artwork and Metadata](Artwork-and-Metadata).
 
+## Song Recognition
+
+| Setting | Meaning | Default |
+| --- | --- | --- |
+| Show Song Recognition | Shows the two fields below | off |
+| AudD API token | The token from your account at audd.io. Without one nothing is sent anywhere. The same token can be set under *Station Manager > Maintenance > Song Recognition* | none |
+| Ask | *When the station's text names no song*, or *Always, song after song* | When the station's text names no song |
+
+See [Artwork and Metadata](Artwork-and-Metadata#song-recognition).
+
 ## Diagnostics
 
 Tools for trying one station directly, without a scan: useful with a new dongle, or when nothing is found.

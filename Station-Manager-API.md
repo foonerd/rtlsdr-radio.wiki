@@ -81,6 +81,8 @@ A request that fails is answered with a status of 400 or above and a JSON body t
 | Antenna | POST | `/api/antenna/spectrum-scan` | Measure power across DAB Band III |
 | Antenna | POST | `/api/antenna/validate-dab` | Check DAB channels for an ensemble and its services (event stream) |
 | Antenna | POST | `/api/antenna/snr-scan` | Measure signal-to-noise ratio of DAB channels across gain settings (event stream) |
+| Song recognition | GET | `/api/recognition` | Whether a token is set (its last four characters), when it asks, what was recognised last |
+| Song recognition | POST | `/api/recognition` | Set the token and when to ask |
 | Updates | GET | `/api/update` | Installed version, version on offer, progress of an update |
 | Updates | POST | `/api/update/check` | Look for a newer version now |
 | Updates | POST | `/api/update/channel` | Choose the update channel |
@@ -1285,6 +1287,61 @@ An entry of `results` and `measurements` has `channel`, `gain`, `peak` (the high
 | 500 | `{ "error": "<message>" }` | The tuner could not be taken. |
 
 **Side effects:** takes the tuner as described above and holds it until the last gain is measured.
+
+## Song recognition
+
+The setting is the same as *Song Recognition* on the plugin's settings page; see [Artwork and Metadata](Artwork-and-Metadata#song-recognition).
+
+### `GET /api/recognition`
+
+**Request:** no parameters.
+
+**Response:** 200.
+
+```json
+{
+  "enabled": true,
+  "when": "missing",
+  "keyFailed": false,
+  "key": { "set": true, "tail": "c7c" },
+  "song": { "artist": "Ariana Grande", "title": "One Last Time" },
+  "candidate": null,
+  "asked": 7,
+  "lastAskedAt": "2026-10-06T10:12:03.000Z",
+  "lastSong": { "artist": "Ariana Grande", "title": "One Last Time", "at": "2026-10-06T10:12:03.000Z" }
+}
+```
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `enabled` | boolean | A token is set and the service has not refused it. |
+| `when` | string | `missing` (ask when the station's text names no song) or `always`. |
+| `keyFailed` | boolean | The service refused the token; nothing is asked until another is set. |
+| `key` | object | `set`, and `tail`: the token's last four characters, or `null`. The token itself is never returned. |
+| `song` | object or null | The song being shown, recognised from the sound. |
+| `candidate` | object or null | An answer waiting to be confirmed by the next. |
+| `asked` | number | Questions sent since the plugin started. |
+| `lastAskedAt` | string or null | When the last question was sent. |
+| `lastSong` | object or null | The last song recognised, with `at`. |
+
+**Errors:** none.
+
+**Side effects:** none.
+
+### `POST /api/recognition`
+
+**Request:**
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `key` | string | no | The AudD token. An empty string removes it and switches recognition off. Left out, the token that is set stays. |
+| `when` | string | no | `missing` or `always`. |
+
+**Response:** 200, the same view as `GET /api/recognition`.
+
+**Errors:** 400 `{ "error": "<message>" }` for a key that is not text or a `when` that is neither value; 500 `{ "error": "<message>" }`.
+
+**Side effects:** the setting is saved; a token entered here shows the *Song Recognition* section on the plugin's settings page.
 
 ## Updates
 

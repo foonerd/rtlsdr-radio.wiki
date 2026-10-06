@@ -2,6 +2,17 @@
 
 What changed in each version of the plugin, newest first. Versions are published as pre-releases on GitHub (the *Preview* update channel) before they reach the Volumio plugin store; see [Updating the Plugin](Updating-the-Plugin).
 
+### v1.4.10
+- **Song recognition from the sound itself**, with a key of your own from AudD: where a
+  station's text names no song, the plugin sends twenty seconds of the sound and shows
+  the artist, title and cover the service names, as the apps that listen to a song do.
+  Set under *Song Recognition* on the settings page or in *Station Manager >
+  Maintenance*; both doors set the same token. Off without a token; nothing leaves the
+  player without one. A song is shown once two answers agree, nothing is asked again
+  until it is over, and a refused token stops it. See
+  [Artwork and Metadata](Artwork-and-Metadata#song-recognition)
+- Station Manager API: `/api/recognition`
+
 ### v1.4.9
 - **The East Asia region receives with 75 µs de-emphasis.** South Korea and Taiwan,
   the countries on its band and raster, broadcast with 75 µs (Taiwan's regulation was
