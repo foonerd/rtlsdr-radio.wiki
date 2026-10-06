@@ -81,8 +81,9 @@ A request that fails is answered with a status of 400 or above and a JSON body t
 | Antenna | POST | `/api/antenna/spectrum-scan` | Measure power across DAB Band III |
 | Antenna | POST | `/api/antenna/validate-dab` | Check DAB channels for an ensemble and its services (event stream) |
 | Antenna | POST | `/api/antenna/snr-scan` | Measure signal-to-noise ratio of DAB channels across gain settings (event stream) |
-| Song recognition | GET | `/api/recognition` | Whether a token is set (its last four characters), when it asks, what was recognised last |
-| Song recognition | POST | `/api/recognition` | Set the token and when to ask |
+| Song recognition | GET | `/api/recognition` | Whether it is on, whether a token is set (its last four characters and its length), when it asks, what was recognised last |
+| Song recognition | GET | `/api/recognition/key` | The token itself |
+| Song recognition | POST | `/api/recognition` | Switch it on or off, set the token and when to ask |
 | Updates | GET | `/api/update` | Installed version, version on offer, progress of an update |
 | Updates | POST | `/api/update/check` | Look for a newer version now |
 | Updates | POST | `/api/update/channel` | Choose the update channel |
@@ -1301,9 +1302,10 @@ The setting is the same as *Song Recognition* on the plugin's settings page; see
 ```json
 {
   "enabled": true,
+  "on": true,
   "when": "missing",
   "keyFailed": false,
-  "key": { "set": true, "tail": "c7c" },
+  "key": { "set": true, "tail": "0c7c", "length": 32 },
   "song": { "artist": "Ariana Grande", "title": "One Last Time" },
   "candidate": null,
   "asked": 7,
@@ -1314,10 +1316,11 @@ The setting is the same as *Song Recognition* on the plugin's settings page; see
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `enabled` | boolean | A token is set and the service has not refused it. |
+| `enabled` | boolean | Switched on, with a token the service has not refused: questions are asked. |
+| `on` | boolean | The switch. Off keeps the token. |
 | `when` | string | `missing` (ask when the station's text names no song) or `always`. |
 | `keyFailed` | boolean | The service refused the token; nothing is asked until another is set. |
-| `key` | object | `set`, and `tail`: the token's last four characters, or `null`. The token itself is never returned. |
+| `key` | object | `set`, `tail` (the token's last four characters, or `null`) and `length`. The token itself comes from `GET /api/recognition/key` only. |
 | `song` | object or null | The song being shown, recognised from the sound. |
 | `candidate` | object or null | An answer waiting to be confirmed by the next. |
 | `asked` | number | Questions sent since the plugin started. |
@@ -1334,14 +1337,27 @@ The setting is the same as *Song Recognition* on the plugin's settings page; see
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
-| `key` | string | no | The AudD token. An empty string removes it and switches recognition off. Left out, the token that is set stays. |
+| `on` | boolean | no | The switch. Off keeps the token. |
+| `key` | string | no | The AudD token. An empty string removes it. Left out, the token that is set stays. |
 | `when` | string | no | `missing` or `always`. |
 
 **Response:** 200, the same view as `GET /api/recognition`.
 
-**Errors:** 400 `{ "error": "<message>" }` for a key that is not text or a `when` that is neither value; 500 `{ "error": "<message>" }`.
+**Errors:** 400 `{ "error": "<message>" }` for a key that is not text, a `when` that is neither value or an `on` that is not a boolean; 500 `{ "error": "<message>" }`.
 
-**Side effects:** the setting is saved; a token entered here shows the *Song Recognition* section on the plugin's settings page.
+**Side effects:** the setting is saved, and the player's log says the state in words.
+
+### `GET /api/recognition/key`
+
+The token itself, for the eye beside the Station Manager's field.
+
+**Request:** no parameters.
+
+**Response:** 200, `{ "key": "<the token>" }`; an empty string when none is set.
+
+**Errors:** none.
+
+**Side effects:** a line in the player's log says the token was shown.
 
 ## Updates
 

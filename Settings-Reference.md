@@ -63,8 +63,8 @@ See [Gain, Frequency and Loudness](Gain-Frequency-and-Loudness) and [Scanning](S
 
 | Setting | Meaning | Default |
 | --- | --- | --- |
-| Show Song Recognition | Shows the two fields below | off |
-| AudD API token | The token from your account at audd.io. Without one nothing is sent anywhere. The same token can be set under *Station Manager > Maintenance > Song Recognition* | none |
+| Song recognition | On or off. Off keeps the token | on |
+| AudD API token | The token from your account at audd.io, shown in clear. Without one nothing is sent anywhere. The same token can be set under *Station Manager > Maintenance > Song Recognition* | none |
 | Ask | *When the station's text names no song*, or *Always, song after song* | When the station's text names no song |
 
 See [Artwork and Metadata](Artwork-and-Metadata#song-recognition).

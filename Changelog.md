@@ -2,6 +2,17 @@
 
 What changed in each version of the plugin, newest first. Versions are published as pre-releases on GitHub (the *Preview* update channel) before they reach the Volumio plugin store; see [Updating the Plugin](Updating-the-Plugin).
 
+### v1.4.11
+- **Song recognition has a switch of its own**, on the settings page and in *Station
+  Manager > Maintenance > Song Recognition*. Off keeps the token, so it can be switched
+  on again without pasting it. In 1.4.10 the switch on the settings page only unfolded
+  the fields, and recognition ran whenever a token was set
+- **The token can be seen**: the Station Manager's field shows it on a press of the eye
+  beside it, and the settings page shows it in clear
+- The log line about song recognition says in words when it asks ("on, asks when the
+  station's text names no song (token …0c7c)") instead of the setting's stored value
+- Station Manager API: `on` in `/api/recognition`; `GET /api/recognition/key`
+
 ### v1.4.10
 - **Song recognition from the sound itself**, with a key of your own from AudD: where a
   station's text names no song, the plugin sends twenty seconds of the sound and shows

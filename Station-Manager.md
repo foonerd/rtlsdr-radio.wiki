@@ -102,7 +102,7 @@ Deleted stations are kept here until purged. **Restore** puts a station back in 
 | Import / Export Stations | CSV files | [CSV Import and Export](CSV-Import-and-Export) |
 | Station Logos | How many stations have a logo; fetching them again | [Station Logos](Station-Logos) |
 | Plugin Update | The installed version, the update channel, installing and going back | [Updating the Plugin](Updating-the-Plugin) |
-| Song Recognition | The AudD token and when to ask, the same setting as on the plugin's settings page; whether the token works, the last song recognised, how many questions were asked | [Artwork and Metadata](Artwork-and-Metadata#song-recognition) |
+| Song Recognition | On or off (off keeps the token), the AudD token and when to ask, the same setting as on the plugin's settings page; the eye beside the field shows the token; whether the token works, the last song recognised, how many questions were asked | [Artwork and Metadata](Artwork-and-Metadata#song-recognition) |
 | Dongle Report | The plugin's measurements on the dongle that is plugged in, as one file to send | [Dongle Report](Dongle-Report) |
 
 ## Artwork Block List

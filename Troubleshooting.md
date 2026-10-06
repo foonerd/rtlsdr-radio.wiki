@@ -171,7 +171,7 @@ Stop the station and look in the log for the line beginning `Sound of FM`. If it
 
 ### No song is recognised from the sound
 
-- Recognition is off without a token: *Station Manager > Maintenance > Song Recognition* says whether one is set, and whether the service refused it.
+- Recognition is off without a token, and when its switch is off: *Station Manager > Maintenance > Song Recognition* says which, and whether the service refused the token. The eye beside the field shows the token, to check it against your AudD dashboard.
 - By default the plugin asks only when the station's text names no song; where it does, the text is used. Set *Ask* to *Always* to ask for every song.
 - A song is shown only after two answers thirty seconds apart agree, so the first minute of a station shows none. Talk, advertisements and jingles are recognised as nothing, rightly.
 - The player's log says what was asked and answered: lines beginning "Song recogn".
