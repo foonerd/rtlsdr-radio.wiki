@@ -11,6 +11,12 @@ What changed in each version of the plugin, newest first. Versions are published
   half the rate either side of the station. 171 kHz keeps a strong neighbour 200 kHz away
   out; the higher rates give a little more treble and let it in. "Best Audio" said the
   opposite
+- **The *FM Oversampling* setting is gone.** It read the dongle at 2.7 million samples a
+  second with the station at the edge of what the tuner passes. Measured by a user on
+  an RTL-SDR Blog V4: 17 dB of reception lost at a gain set by hand, and with automatic
+  gain the measurement driven to the top step and the tuner overloaded by the strong
+  neighbours. The setting dates from before the gain was measured per station, which is
+  what it was meant to help with. A configuration that has it on is set straight
 
 ### v1.4.11
 - **Song recognition has a switch of its own**, on the settings page and in *Station

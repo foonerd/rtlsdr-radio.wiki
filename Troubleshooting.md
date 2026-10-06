@@ -136,7 +136,6 @@ About six seconds is normal for DAB: the gain is measured, the decoder synchroni
 
 - Reception. FM gets noisy gradually as the signal weakens; a better antenna or position is the cure.
 - Leave *Automatic FM gain* on.
-- If a strong station sounds distorted, try *FM Oversampling* with the 171 kHz sample rate.
 
 ### A station near a very strong one is distorted with automatic gain
 

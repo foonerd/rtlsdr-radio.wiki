@@ -73,7 +73,7 @@ What to do about each is on the [Troubleshooting](Troubleshooting) page.
 
 ## Sound quality
 
-- **FM** is received in mono. The settings offer four receiver sample rates: 171 kHz is best for RDS, the higher ones (200, 240, 300 kHz) give a little more audio bandwidth at the cost of RDS. *FM Oversampling* reduces distortion at 171 kHz and is applied at that rate only. De-emphasis follows the region unless another is chosen.
+- **FM** is received in mono. The settings offer four receiver sample rates: 171 kHz is best for RDS, the higher ones (200, 240, 300 kHz) give a little more audio bandwidth at the cost of RDS. De-emphasis follows the region unless another is chosen.
 - **DAB and DAB+** are decoded at the station's own bit rate and sample rate and resampled to 48 kHz for the player.
 
 ## Using a station as an alarm or in a playlist

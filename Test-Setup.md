@@ -24,7 +24,6 @@ One antenna in one position was used for all dongles. The screenshots in this wi
 | Automatic DAB gain | on |
 | PPM Correction | 0, for every dongle |
 | FM sample rate | 240 kHz |
-| FM oversampling | off |
 | Plugin versions | 1.3.24 to 1.3.31 (October 2026) |
 
 ## How the dongles were measured
