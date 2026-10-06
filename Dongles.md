@@ -15,19 +15,19 @@ Any dongle with an **R820T, R820T2 or R828D tuner** will do. The difference betw
 
 The following were measured one after another on one player with one antenna, with the plugin's own survey; the player, the site and the method are described under [Test Setup](Test-Setup). "FM stations" is the number found by an FM scan at the Balanced sensitivity. The figures show how the dongles compare, not what you will receive at your location.
 
-| Dongle | Tuner | Crystal error | FM stations found | Remarks |
-| --- | --- | --- | --- | --- |
-| RTL-SDR Blog V3 | R820T | about 1 ppm | 27 | |
-| Nooelec NESDR SMArt v5 | R820T | about 1 ppm | 28 | |
-| RTL-SDR Blog V4 | R828D | about 1 ppm | 23 | FM reception a little weaker than the R820T dongles on the same antenna (stereo pilots 2 to 7 dB lower), with either driver |
-| Generic stick, R820T | R820T | about 1 ppm | 28 | one unit stopped delivering samples after many starts in a row, until it was replugged |
-| Generic blue stick | R820T | 14 ppm | 27 | |
-| Generic blue stick | R820T | 51 ppm | 28 | |
-| Generic black stick | R820T | 51 ppm | 28 | |
-| Nooelec NESDR SMArt XTR v5 | E4000 | under 1 ppm | 28 | 14 gain steps; the two highest, named 5 and 8 dB, add 0.1 and 6.3 dB. Repeats every station about 24 dB weaker at a mirror place (see below) |
-| Nooelec NESDR XTR+ | E4000 | under 1 ppm | 28 | As the SMArt XTR, the mirror copy about 22 dB down (see below). Names itself as a generic "RTL2838UHIDIR" |
+| Dongle | Tuner | Crystal error | FM stations found | With 1.4.6, fast / detailed | Remarks |
+| --- | --- | --- | --- | --- | --- |
+| RTL-SDR Blog V3 | R820T | about 1 ppm | 27 | | |
+| Nooelec NESDR SMArt v5 | R820T | about 1 ppm | 28 | 31 / 32 | |
+| RTL-SDR Blog V4 | R828D | about 1 ppm | 23 | 30 / 31 | FM reception a little weaker than the R820T dongles on the same antenna (stereo pilots 2 to 7 dB lower), with either driver |
+| Generic stick, R820T | R820T | about 1 ppm | 28 | | one unit stopped delivering samples after many starts in a row, until it was replugged |
+| Generic blue stick | R820T | 14 ppm | 27 | 31 / 29 | |
+| Generic blue stick | R820T | 51 ppm | 28 | 29 / 31 | |
+| Generic black stick | R820T | 51 ppm | 28 | | |
+| Nooelec NESDR SMArt XTR v5 | E4000 | under 1 ppm | 28 | | 14 gain steps; the two highest, named 5 and 8 dB, add 0.1 and 6.3 dB. Repeats every station about 24 dB weaker at a mirror place (see below) |
+| Nooelec NESDR XTR+ | E4000 | under 1 ppm | 28 | 30 to 31 / 31 | As the SMArt XTR, the mirror copy about 22 dB down (see below). Names itself as a generic "RTL2838UHIDIR" |
 
-Five of them were surveyed again on one evening with version 1.4.6, which listens to more channels and finds stations without a stereo pilot: the SMArt v5, the XTR+, the two blue sticks and the V4 listed 28 to 31 stations each at the Balanced sensitivity, the V4 as many as the others. The blue sticks' errors were found and corrected by the scan (13 to 16 and 51 to 58 ppm, moving as the sticks warmed).
+The first count is from the scan of version 1.4.0. The second, where there is one, is from one evening with version 1.4.6, which listens to more channels and finds stations without a stereo pilot: a fast scan and a detailed scan at the Balanced sensitivity, with the station list of the player known to the scan, as it is to every rescan. Stations at the edge of reception come and go between two scans, which is the difference of one or two. The V4 listed as many as the others. The blue sticks' errors were found and corrected by the scan (13 to 16 and 51 to 58 ppm, moving as the sticks warmed). A survey took 40 to 50 seconds on the R820T and R828D dongles and 65 to 77 seconds on the XTR+, whose mirror copies are looked at a second time.
 
 On DAB the dongles did not differ much: the ensembles measured were received alike by the seven R820T and R828D dongles and at least as well by the two E4000 ones, and DAB stations played on each.
 
