@@ -27,7 +27,7 @@ Backups are kept in `/data/rtlsdr_radio_backups/`. See [Backup and Restore](Back
 | --- | --- | --- |
 | FM Region | Band, channel raster and de-emphasis for your part of the world. *Custom* opens the last three fields of this table for anything else. | Europe |
 | FM Scan Offset | Shifts the scan raster by 0, 50 or 100 kHz. Set 100 kHz where stations sit at 88.1, 88.3, 88.5 ... on a 200 kHz raster. | 0 kHz |
-| FM De-emphasis | The curve the treble of FM is taken down by: the region's own, 50 µs, 75 µs, or off. Choose one where your country differs from its region (South Korea: 75 µs). Off, FM sounds harsh and overly bright | The region's own |
+| FM De-emphasis | The curve the treble of FM is taken down by: the region's own, 50 µs, 75 µs, or off. Choose one where your country differs from its region. Off, FM sounds harsh and overly bright | The region's own |
 | FM Lower Frequency | Lower end of the band (Custom region only): 76.0, 87.0, 87.5 or 88.0 MHz | 87.5 MHz |
 | FM Upper Frequency | Upper end of the band (Custom region only): 74.0, 95.0 or 108.0 MHz | 108.0 MHz |
 | FM Channel Spacing | Scan raster (Custom region only): 30, 50, 100 or 200 kHz | 100 kHz |

@@ -79,7 +79,7 @@ It should. Until then every region was received with the 75 µs de-emphasis of t
 
 ### FM sounds a little dull, or a little sharp
 
-The de-emphasis may not match your country's broadcasts. Each FM region comes with one, 50 or 75 µs, and some countries differ from their region: South Korea has the band of East Asia and broadcasts with 75 µs. Received with 75 µs, a 50 µs broadcast sounds dull; the other way round it sounds sharp. Set *FM Radio Region > FM De-emphasis* to the one that sounds right; the change applies from the next station played.
+The de-emphasis may not match your country's broadcasts. Each FM region comes with one, 50 or 75 µs (East Asia, for South Korea and Taiwan, has 75 µs since version 1.4.9), and a country can differ from its region. Received with 75 µs, a 50 µs broadcast sounds dull; the other way round it sounds sharp. Set *FM Radio Region > FM De-emphasis* to the one that sounds right; the change applies from the next station played.
 
 ### The FM scan lists stations slightly off frequency, or on the wrong raster
 

@@ -2,6 +2,23 @@
 
 What changed in each version of the plugin, newest first. Versions are published as pre-releases on GitHub (the *Preview* update channel) before they reach the Volumio plugin store; see [Updating the Plugin](Updating-the-Plugin).
 
+### v1.4.9
+- **The East Asia region receives with 75 µs de-emphasis.** South Korea and Taiwan,
+  the countries on its band and raster, broadcast with 75 µs (Taiwan's regulation was
+  pointed out by a user). Until now the region had 50 µs and FM there sounded dull
+  unless 75 µs was chosen by hand
+- **The tune dialog's Keep now also updates Volumio's playlists and favourites**: entries
+  that are the station follow it to the new frequency, as the queue's items did already
+- **FM scan at the most sensitive setting**: the channels either side of a weak station
+  are no longer listed in its place when its own channel fails a look. A channel too
+  close to a stronger one that was refused is its skirt, not a station
+- Tune dialog: the reception line shows the level of the latest reading, not the one
+  the player holds for a few seconds, and the reading in dB when it is too weak for a
+  level. A frequency being tried out that no open dialog asks about for three minutes
+  (the page closed without a word) is ended, and the player put back
+- The log line about a station's sound names the noise of a weak station that reached
+  full scale for what it is, instead of "cut off at full scale"
+
 ### v1.4.8
 - **A tune dialog for FM stations in the Station Manager.** A press on a station's
   frequency opens it. Step a channel up or down, or type a frequency, and it plays at

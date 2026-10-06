@@ -106,7 +106,7 @@ The setting is about the pilot. A station without one is judged by its carrier, 
 | Europe (default) | 87.5 to 108 MHz | 100 kHz | 50 µs |
 | Americas | 88 to 108 MHz | 200 kHz | 75 µs |
 | Japan | 76 to 95 MHz | 100 kHz | 50 µs |
-| East Asia | 88 to 108 MHz | 200 kHz | 50 µs |
+| East Asia (South Korea, Taiwan) | 88 to 108 MHz | 200 kHz | 75 µs |
 | Australia/Oceania | 87.5 to 108 MHz | 200 kHz | 50 µs |
 | Italy | 87 to 108 MHz | 50 kHz | 50 µs |
 | OIRT/Russia legacy | 65.8 to 74 MHz | 30 kHz | 50 µs |
@@ -114,7 +114,7 @@ The setting is about the pilot. A station without one is judged by its carrier, 
 
 **FM Scan Offset** shifts the raster. With 200 kHz spacing the scan looks at 88.0, 88.2, 88.4 ... by default; where stations sit at 88.1, 88.3, 88.5 ... set the offset to 100 kHz. It applies in every region.
 
-Every region applies the de-emphasis that matches its broadcasts, 50 or 75 µs. **FM De-emphasis** sets another for a country that differs from its region: the region's own, 50 µs, 75 µs, or off. The East Asia region has 50 µs; South Korea broadcasts with 75 µs, so there choose East Asia and 75 µs. In the OIRT band stereo is sent without the 19 kHz pilot, and stations there are judged by their carrier, as mono stations are.
+Every region applies the de-emphasis that matches its broadcasts, 50 or 75 µs. **FM De-emphasis** sets another for a country that differs from its region: the region's own, 50 µs, 75 µs, or off. In the OIRT band stereo is sent without the 19 kHz pilot, and stations there are judged by their carrier, as mono stations are.
 
 ## DAB scan
 
