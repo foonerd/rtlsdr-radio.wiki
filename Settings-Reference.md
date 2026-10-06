@@ -59,6 +59,16 @@ See [Gain, Frequency and Loudness](Gain-Frequency-and-Loudness) and [Scanning](S
 | DAB Level | How loud DAB plays: 0 dB (as the station sends it) down to -12 dB. Applies from the next station played. | 0 dB |
 | Scan DAB Stations | Starts a DAB scan (about three minutes) | |
 
+## Song Recognition
+
+| Setting | Meaning | Default |
+| --- | --- | --- |
+| Show Song Recognition | Shows the two fields below | off |
+| AudD API token | The token from your account at audd.io. Without one nothing is sent anywhere. The same token can be set under *Station Manager > Maintenance > Song Recognition* | none |
+| Ask | *When the station's text names no song*, or *Always, song after song* | When the station's text names no song |
+
+See [Artwork and Metadata](Artwork-and-Metadata#song-recognition).
+
 ## Artwork Settings
 
 | Setting | Meaning | Default |
@@ -71,16 +81,6 @@ See [Gain, Frequency and Loudness](Gain-Frequency-and-Loudness) and [Scanning](S
 | Artwork Debug Logging | Writes every lookup to the player's log | off |
 
 See [Artwork and Metadata](Artwork-and-Metadata).
-
-## Song Recognition
-
-| Setting | Meaning | Default |
-| --- | --- | --- |
-| Show Song Recognition | Shows the two fields below | off |
-| AudD API token | The token from your account at audd.io. Without one nothing is sent anywhere. The same token can be set under *Station Manager > Maintenance > Song Recognition* | none |
-| Ask | *When the station's text names no song*, or *Always, song after song* | When the station's text names no song |
-
-See [Artwork and Metadata](Artwork-and-Metadata#song-recognition).
 
 ## Diagnostics
 
