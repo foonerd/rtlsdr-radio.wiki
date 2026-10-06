@@ -29,6 +29,8 @@ The following were measured one after another on one player with one antenna, wi
 
 The first count is from the scan of version 1.4.0. The second, where there is one, is from one evening with version 1.4.6, which listens to more channels and finds stations without a stereo pilot: a fast scan and a detailed scan at the Balanced sensitivity, with the station list of the player known to the scan, as it is to every rescan. Stations at the edge of reception come and go between two scans, which is the difference of one or two. The V4 listed as many as the others. The blue sticks' errors were found and corrected by the scan (13 to 16 and 51 to 58 ppm, moving as the sticks warmed). A survey took 40 to 50 seconds on the R820T and R828D dongles and 65 to 77 seconds on the XTR+, whose mirror copies are looked at a second time.
 
+Reported from another site (Taiwan, version 1.4.8, a Raspberry Pi 5 with an indoor antenna): an RTL-SDR Blog V4 at 1 ppm, no sample lost, listing 47 stations at the Balanced sensitivity, 48 at Sensitive and 50 at the most sensitive, with seven tuner-made signals refused beside stations of 55 to 60 dB.
+
 On DAB the dongles did not differ much: the ensembles measured were received alike by the seven R820T and R828D dongles and at least as well by the two E4000 ones, and DAB stations played on each.
 
 All of them were used with the PPM correction at 0. FM needs no setting either: see [FM tuning correction](Gain-Frequency-and-Loudness#fm-tuning-correction).

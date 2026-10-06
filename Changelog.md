@@ -9,9 +9,11 @@ What changed in each version of the plugin, newest first. Versions are published
   unless 75 µs was chosen by hand
 - **The tune dialog's Keep now also updates Volumio's playlists and favourites**: entries
   that are the station follow it to the new frequency, as the queue's items did already
-- **FM scan at the most sensitive setting**: the channels either side of a weak station
-  are no longer listed in its place when its own channel fails a look. A channel too
-  close to a stronger one that was refused is its skirt, not a station
+- **FM scan**: the channels beside a strong signal the scan refuses (what a stronger
+  station spills, a signal made in the tuner, the tuner's mirror) are no longer listed
+  as stations of their own at the sensitive settings: they are that signal's skirt. A
+  weak station, however distant, is listed as before: the scan shows what is on the
+  air, and what is not wanted is yours to delete
 - Tune dialog: the reception line shows the level of the latest reading, not the one
   the player holds for a few seconds, and the reading in dB when it is too weak for a
   level. A frequency being tried out that no open dialog asks about for three minutes
