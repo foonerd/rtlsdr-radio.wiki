@@ -43,7 +43,7 @@ The regions are listed under [Scanning](Scanning#fm-regions).
 | FM Scan Sensitivity | How far a station's stereo pilot must stand above the noise to be listed: +15, +10, +8, +5 or +3 dB. A station without a pilot is judged by its carrier, the same at every setting | Balanced (+8 dB) |
 | FM Scan | *Fast*: listens to the channels that stand out and to the stations already in the list; finds all stations received well. *Detailed*: listens to every channel; also finds weak stations that do not stand out, and takes about 10 seconds longer on a Raspberry Pi 5, more on slower boards. The Station Manager's Rescan dialog offers the same choice and sets it | Fast |
 | FM Oversampling | Four times oversampling in the receiver, which reduces distortion on strong signals. Applied at the 171 kHz sample rate only. | off |
-| FM Sample Rate | The receiver's rate: 171 kHz (best for RDS), 200, 240 or 300 kHz (more audio bandwidth, less reliable RDS) | 171 kHz |
+| FM Sample Rate | How wide the receiver listens, half the rate either side of the station: 171 kHz (best for RDS; keeps a strong neighbour 200 kHz away out), 200, 240 or 300 kHz (a little more treble; the neighbour comes in) | 171 kHz |
 | FM Level | How loud FM plays: 0 dB (full level, as DAB and most music) down to -12 dB. Applies from the next station played. | 0 dB |
 | Scan FM Stations | Starts an FM scan | |
 

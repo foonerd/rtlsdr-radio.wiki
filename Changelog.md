@@ -2,6 +2,16 @@
 
 What changed in each version of the plugin, newest first. Versions are published as pre-releases on GitHub (the *Preview* update channel) before they reach the Volumio plugin store; see [Updating the Plugin](Updating-the-Plugin).
 
+### v1.4.12
+- **Song recognition asks less and less on talk.** Where nothing is recognised the next
+  question came after a minute and a half, however long the talk went on, which spent a
+  listener's questions on speech. The wait now doubles after each empty answer, a minute
+  and a half, three minutes, six, until a song is recognised or another station plays
+- The *FM Sample Rate* choices say what the rate does: how wide the receiver listens,
+  half the rate either side of the station. 171 kHz keeps a strong neighbour 200 kHz away
+  out; the higher rates give a little more treble and let it in. "Best Audio" said the
+  opposite
+
 ### v1.4.11
 - **Song recognition has a switch of its own**, on the settings page and in *Station
   Manager > Maintenance > Song Recognition*. Off keeps the token, so it can be switched
